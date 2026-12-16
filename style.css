@@ -1,0 +1,4905 @@
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, calibri;
+    background-color: #f4f6f2;
+    color: #263d2d;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 260px;
+    background-color: #003D68;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px 20px;
+}
+
+/* LOGOTIPO E NOME */
+
+.logo {
+    margin-bottom: 50px;
+}
+
+.logo h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.logo span {
+    font-size: 12px;
+    color: #B7D1BE;
+}
+
+/* LINKS DO MENU */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-item {
+    text-decoration: none;
+    color: #D6E5D9;
+
+    padding: 14px 16px;
+    border-radius: 8px;
+
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.menu-item:hover {
+    background-color: #39734F;
+    color: white;
+}
+
+/* ITEM SELECIONADO */
+
+.menu-item.ativo {
+    background-color: #39734f;
+    color: white;
+    font-weight: bold;
+}
+
+/* RODAPÉ DO MENU */
+
+.sidebar-footer {
+    margin-top: auto;
+    font-size: 12px;
+    color: #a9c7b1;
+}
+
+/* ÁREA PRINCIPAL*/
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+    padding: 40px;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.cabecalho h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #263d2d;
+}
+
+/* BOTÃO PRINCIPAL */
+
+.btn-primario {
+    background-color: #003D68;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 22px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primario:hover {
+    background-color: #003D68;
+}
+
+/* AJUSTE DO MENU LATERAL */
+
+.sidebar {
+    flex: 0 0 260px;
+    min-height: 100vh;
+}
+
+/* INDICADORES DO PAINEL */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+/* CARTÕES */
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+
+    border: 1px solid #003D68;
+    
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.card span {
+    font-size: 13px;
+    color: #526473;
+}
+
+.card h2 {
+    font-size: 32px;
+    color: #003D68;
+    margin: 15px 0;
+}
+
+.card p {
+    font-size: 12px;
+    color: #8a988c;
+}
+
+/* ADAPTAÇÃO A TELAS MENORES */
+
+@media (max-width: 1200px) {
+    .indicadores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+th {
+    background-color: #F4F6F2;
+    color: #003D68;
+    padding: 16px;
+    font-size: 13px;
+}
+
+td {
+    padding: 18px 16px;
+    border-bottom: 1px solid #DCE5EA;
+    font-size: 14px;
+}
+
+/* MENSAGEM QUANDO NÃO HÁ FORMULÁRIOS */
+
+.tabela-vazia {
+    text-align: center;
+    color: #8a988c;
+    padding: 35px;
+}
+
+/* AJUSTES FINAIS DA TABELA */
+
+.secao-formularios {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tabela-container {
+    width: 100%;
+}
+
+.tabela-container table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.tabela-container th,
+.tabela-container td {
+    padding: 16px 20px;
+}
+
+.tabela-vazia {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.campo input:focus {
+    border-color: #003D68;
+}
+
+/* BOTÕES */
+
+.formulario-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.btn-cancelar {
+    padding: 14px 22px;
+    border: 1px solid #CBD9E2;
+    border-radius: 8px;
+    background-color: white;
+    cursor: pointer;
+}
+
+/* TELA NOVO FORMULÁRIO */
+/* ==========================================
+   HEALTHY BREAD - NOVO FORMULÁRIO
+   VISUAL MODERNO E MINIMALISTA
+========================================== */
+
+/* CAIXA PRINCIPAL */
+
+.tela-novo-formulario {
+    display: none;
+
+    width: 100%;
+    max-width: 700px;
+
+    padding: 32px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 16px;
+
+    box-shadow: 0 4px 20px rgba(0, 61, 104, 0.04);
+}
+
+/* CABEÇALHO */
+
+.formulario-cabecalho {
+    margin-bottom: 28px;
+}
+
+.formulario-cabecalho h2 {
+    margin-bottom: 8px;
+
+    color: #003D68;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.formulario-cabecalho p {
+    color: #77838D;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ORGANIZAÇÃO DOS CAMPOS */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+/* NOMES DOS CAMPOS */
+
+.campo label {
+    color: #344B5D;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* CAMPOS DE PREENCHIMENTO */
+
+.tela-novo-formulario .campo input {
+    display: block;
+
+    width: 100%;
+    min-height: 46px;
+
+    padding: 12px 14px;
+
+    background-color: #FFFFFF;
+    color: #344B5D;
+
+    border: 1px solid #CCD9E2;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* TEXTOS DE EXEMPLO */
+
+.tela-novo-formulario .campo input::placeholder {
+    color: #9CA9B3;
+    opacity: 1;
+}
+
+/* CAMPO SELECIONADO */
+
+.tela-novo-formulario .campo input:focus {
+    border-color: #003D68;
+
+    box-shadow:
+        0 0 0 3px rgba(0, 61, 104, 0.10);
+}
+
+/* ÁREA DOS BOTÕES */
+
+.formulario-acoes {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 28px;
+}
+
+/* BOTÃO CANCELAR */
+
+.btn-cancelar {
+    min-height: 42px;
+    padding: 11px 20px;
+
+    background-color: #FFFFFF;
+    color: #526473;
+
+    border: 1px solid #CCD9E2;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.tela-novo-formulario .btn-cancelar:hover {
+    background-color: #F0F4F7;
+    border-color: #B1C5D3;
+}
+
+/* BOTÃO GERAR LINK */
+
+.tela-novo-formulario
+.formulario-acoes
+button:not(.btn-cancelar) {
+    min-height: 42px;
+    padding: 11px 22px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+
+    border: 1px solid #003D68;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* HOVER DO BOTÃO PRINCIPAL */
+
+.tela-novo-formulario
+.formulario-acoes
+button:not(.btn-cancelar):hover {
+    background-color: #15557E;
+    border-color: #15557E;
+}
+
+/* ADAPTAÇÃO PARA TELAS MENORES */
+
+@media (max-width: 600px) {
+    .tela-novo-formulario {
+        padding: 22px 18px;
+    }
+
+    .formulario-acoes {
+        flex-wrap: wrap;
+    }
+
+    .formulario-acoes button {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+
+
+/* ARMAZENAMENTO LOCAL */
+
+.armazenamento {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-top: 25px;
+    padding: 20px 25px;
+
+    background-color: white;
+    border: 1px solid #DCE5EA;
+    border-radius: 12px;
+}
+
+.armazenamento h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.armazenamento p {
+    font-size: 13px;
+    color: #526473;
+}
+
+#btnSelecionarPasta {
+    padding: 12px 18px;
+    background-color: #003D68;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   HEALTHY BREAD - DETALHES DO CLIENTE
+========================================== */
+
+/* FUNDO DA JANELA */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    z-index: 1000;
+
+    background-color: rgba(0, 30, 52, 0.48);
+}
+
+/* CAIXA PRINCIPAL */
+
+.modal-conteudo {
+    width: 100%;
+    max-width: 520px;
+
+    padding: 28px 30px 24px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 16px;
+
+    box-shadow: 0 18px 48px rgba(0, 30, 52, 0.16);
+}
+
+/* CABEÇALHO */
+
+.modal-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 16px;
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid #E5EBEF;
+}
+
+/* TÍTULO */
+
+.modal-cabecalho h2 {
+    margin: 0;
+
+    color: #003D68;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/* BOTÃO X */
+
+#fecharModal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: transparent;
+    color: #77838D;
+
+    font-size: 26px;
+    cursor: pointer;
+}
+
+#fecharModal:hover {
+    background-color: #EDF3F7;
+    color: #003D68;
+}
+
+/* INFORMAÇÕES DO CLIENTE */
+
+.modal-informacoes p {
+    margin: 0;
+    padding: 12px 0;
+
+    color: #526473;
+    font-size: 14px;
+    line-height: 1.5;
+
+    border-bottom: 1px solid #EDF1F4;
+}
+
+/* REMOVE A ÚLTIMA DIVISÓRIA */
+
+.modal-informacoes p:last-child {
+    border-bottom: none;
+}
+
+/* NOMES DOS CAMPOS */
+
+.modal-informacoes strong {
+    color: #003D68;
+    font-weight: 600;
+}
+
+/* RODAPÉ */
+
+.modal-rodape {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 22px;
+}
+
+/* BOTÃO FECHAR */
+
+.modal-rodape button {
+    min-height: 42px;
+    padding: 11px 24px;
+
+    border: 1px solid #003D68;
+    border-radius: 8px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* HOVER DO BOTÃO */
+
+.modal-rodape button:hover {
+    background-color: #15557E;
+    border-color: #15557E;
+}
+
+
+/* BOTÃO VISUALIZAR */
+
+.btn-visualizar {
+    background-color: #e6f0e9;
+    color: #003D68;
+
+    border: 1px solid #C8DDCE;
+    padding: 9x 14px;
+    border-radius: 7px;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-visualizar:hover {
+    background-color: #d5e7da;
+}
+
+/* BOTÃO GERAR LINK */
+
+.btn-gerar-link {
+    background-color: #003D68;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    padding: 9px 14px;
+    margin-left: 8px;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.btn-gerar-link:hover {
+    background-color: #003D68;
+}
+
+/* ESPAÇAMENTO DOS BOTÕES DA TABELA */
+
+.tabela-container td:last-child {
+    white-space: nowrap;
+}
+
+/* BOTÃO VISUALIZAR */
+
+.btn-visualizar {
+    display: inline-block;
+    margin-right: 12px;
+    padding: 10px 16px;
+
+    background-color: #e6f0e9;
+    color: #003D68;
+    border: 1px solid #c8ddce;
+    border-radius: 8px;
+
+    font-size: 13px;
+    cursor: pointer;
+
+}
+
+/* BOTÃO GERAR LINK */
+
+.btn-gerar-link {
+    display: inline-block;
+    margin-left: 0;
+    padding: 10px 16px;
+
+    background-color: #003D68;
+    color: white;
+    border: none;
+    border-radius: 8px;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* ALINHAMENTO DA TABELA */
+
+.tabela-container table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* TÍTULOS E DADOS */
+
+.tabela-container th:nth-child(1),
+.tabela-container td:nth-child(1) {
+    width: 25%;
+}
+
+.tabela-container th:nth-child(2),
+.tabela-container td:nth-child(2) {
+    width: 20%;
+}
+
+.tabela-container th:nth-child(3),
+.tabela-container td:nth-child(3) {
+    width: 25%;
+}
+
+.tabela-container th:nth-child(4),
+.tabela-container td:nth-child(4) {
+    width: 30%;
+}
+
+/* ESPAÇAMENTO DAS LINHAS */
+
+.tabela-container tbody tr {
+    border-bottom: 1px solid #DCE5EA
+}
+
+
+/* CORREÇÃO DO ALINHAMENTO DA TABELA */
+
+.tabela-container table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* ALINHAR CABEÇALHO E DADOS */
+
+.tabela-container table thead th,
+.tabela-container table tbody td {
+    text-align: left;
+    padding: 16px 18px;
+    box-sizing: border-box;
+}
+
+/* DISTRIBUIÇÃO DAS COLUNAS */
+
+.tabela-container table th:nth-child(1) {
+    width: 25%;
+}
+
+.tabela-container table th:nth-child(2) {
+    width: 20%;
+}
+
+.tabela-container table th:nth-child(3) {
+    width: 25%;
+}
+
+.tabela-container table th:nth-child(4) {
+    width: 30%;
+}
+
+/* BOTÃO FECHAR FORMULÁRIO */
+
+.btn-fechar {
+    background-color: #f1e8d9;
+    color: #806028;
+
+    border: 1px solid #e2d2b7;
+    border-radius: 8px;
+
+    padding: 10px 16px;
+    margin-left: 12px;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.btn-fechar:hover {
+    background-color: #e8d9bf;
+}
+
+/* BOTÃO EXCLUIR FORMULÁRIO */
+
+.btn-excluir {
+    background-color: #fce8e6;
+    color: #b42318;
+
+    border: 1px solid #f3c5c0;
+    border-radius: 8px;
+
+    padding: 10px 16px;
+    margin-left: 12px;
+
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-excluir:hover {
+    background-color: #f8d4d0;
+}
+
+
+/* ==========================================
+   HEALTHY BREAD - TELA DA LIXEIRA
+   IDENTIDADE VISUAL OFICIAL
+========================================== */
+
+/* ÁREA PRINCIPAL */
+
+.tela-lixeira {
+    display: none;
+
+    width: 100%;
+    padding: 30px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 16px;
+
+    box-shadow: 0 4px 20px rgba(0, 61, 104, 0.04);
+}
+
+
+/* CABEÇALHO DA TABELA DA LIXEIRA */
+
+.tela-lixeira thead th {
+    background-color: #F0F4F7;
+    color: #003D68;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    padding: 16px 18px;
+
+    border-bottom: 1px solid #DCE5EA;
+}
+
+
+/* CABEÇALHO */
+
+.lixeira-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+
+    border-bottom: 1px solid #E5EBEF;
+}
+
+/* TÍTULO */
+
+.lixeira-cabecalho h2 {
+    margin: 0 0 8px;
+
+    color: #003D68;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+/* DESCRIÇÃO */
+
+.lixeira-cabecalho p {
+    margin: 0;
+
+    color: #77838D;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* BOTÃO VOLTAR */
+
+#btnVoltarLixeira {
+    min-height: 42px;
+    padding: 11px 20px;
+
+    background-color: #FFFFFF;
+    color: #003D68;
+
+    border: 1px solid #B9CBD8;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+#btnVoltarLixeira:hover {
+    background-color: #DFEDF7;
+    border-color: #003D68;
+}
+
+/* BOTÃO RESTAURAR */
+
+.btn-restaurar {
+    min-height: 40px;
+    padding: 10px 18px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+
+    border: 1px solid #003D68;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.btn-restaurar:hover {
+    background-color: #15557E;
+    border-color: #15557E;
+}
+
+/* ACESSIBILIDADE */
+
+#btnVoltarLixeira:focus-visible,
+.btn-restaurar:focus-visible {
+    outline: 3px solid #B1A7A2;
+    outline-offset: 3px;
+}
+
+/* ADAPTAÇÃO PARA TELAS MENORES */
+
+@media (max-width: 600px) {
+
+    .tela-lixeira {
+        padding: 20px 16px;
+    }
+
+    .lixeira-cabecalho {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    #btnVoltarLixeira {
+        width: 100%;
+    }
+}
+
+
+
+/* ==========================================
+   JANELA DE RESULTADOS - HEALTHY BREAD
+========================================== */
+
+/* FUNDO ESCURECIDO ATRÁS DA JANELA */
+
+.modal-resultados {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background-color: rgba(0, 30, 52, 0.58);
+}
+
+/* MANTER A JANELA OCULTA QUANDO NECESSÁRIO */
+
+.modal-resultados[hidden] {
+    display: none;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.modal-resultados-conteudo {
+    width: 100%;
+    max-width: 950px;
+    max-height: 90vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #FFFFFF;
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.20);
+}
+
+/* CABEÇALHO */
+
+
+.modal-resultados-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 24px 32px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+}
+
+
+.modal-resultados-subtitulo {
+    margin: 0 0 7px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    color: #DDE9F1;
+}
+
+.modal-resultados-cabecalho h2 {
+    margin: 0;
+    font-size: 24px;
+    color: white;
+}
+
+/* BOTÃO X */
+
+.btn-fechar-resultados {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+
+    background: transparent;
+    color: white;
+
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.btn-fechar-resultados:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* IDENTIFICAÇÃO DO CLIENTE */
+
+
+.resultados-identificacao {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+
+    padding: 24px 32px;
+
+    background-color: #F4F7F9;
+    border-bottom: 1px solid #E3EAF0;
+}
+
+
+.resultados-identificacao > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.resultados-identificacao span {
+    font-size: 12px;
+    color: #72818C;
+}
+
+
+.resultados-identificacao strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #003D68;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ÁREA QUE MOSTRARÁ AS RESPOSTAS */
+
+.resultados-corpo {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+
+    padding: 30px 32px;
+
+    background-color: white;
+}
+
+/* SEÇÕES DO RELATÓRIO */
+
+
+.resultado-secao {
+    margin-bottom: 28px;
+    padding: 24px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 12px;
+}
+
+
+
+.resultado-secao h3 {
+    margin: 0 0 20px;
+
+    font-size: 17px;
+    font-weight: 600;
+    color: #003D68;
+}
+
+
+.resultado-linha {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #E5EBE6;
+}
+
+.resultado-linha:last-child {
+    border-bottom: none;
+}
+
+
+.resultado-linha span {
+    color: #72818C;
+    font-size: 14px;
+}
+
+
+
+.resultado-linha strong {
+    color: #003D68;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* RODAPÉ */
+
+.modal-resultados-rodape {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 18px 32px;
+
+    background-color: #FFFFFF;
+    border-top: 1px solid #DCE5EA;
+}
+
+
+.btn-fechar-resultados-rodape {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 11px 24px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+
+    border: 1px solid #003D68;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+
+.btn-fechar-resultados-rodape:hover {
+    background-color: #15557E;
+    border-color: #15557E;
+}
+
+
+/* ==========================================
+   ADAPTAÇÃO PARA TABLETS
+========================================== */
+
+@media (max-width: 850px) {
+
+    .resultados-identificacao {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .modal-resultados-cabecalho,
+    .resultados-corpo {
+        padding: 24px;
+    }
+}
+
+/* ==========================================
+   ADAPTAÇÃO PARA CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .modal-resultados {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .modal-resultados-conteudo {
+        max-height: 100dvh;
+        height: 100dvh;
+
+        border-radius: 0;
+    }
+
+    .modal-resultados-cabecalho {
+        padding: 20px 18px;
+    }
+
+    .modal-resultados-cabecalho h2 {
+        font-size: 20px;
+    }
+
+    .resultados-identificacao {
+        padding: 20px 18px;
+        gap: 18px;
+    }
+
+    .resultados-corpo {
+        padding: 20px 16px;
+    }
+
+    .resultado-secao {
+        padding: 18px 15px;
+    }
+
+    .resultado-linha {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .resultado-linha strong {
+        text-align: left;
+    }
+
+    .modal-resultados-rodape {
+        padding: 15px 18px;
+    }
+
+    .btn-fechar-resultados-rodape {
+        width: 100%;
+        min-height: 46px;
+    }
+}
+
+/* ======================================
+   TABELA DE COMPARAÇÃO DAS RECEITAS
+====================================== */
+
+.tabela-resultados-receita {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+
+.tabela-resultados-receita th {
+    padding: 14px 12px;
+
+    background-color: #F0F4F7;
+    color: #003D68;
+
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+
+    border-bottom: 1px solid #DCE5EA;
+}
+
+
+
+.tabela-resultados-receita td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #E5EBEF;
+
+    color: #526473;
+    font-size: 13px;
+}
+
+
+.tabela-resultados-receita th:not(:first-child),
+.tabela-resultados-receita td:not(:first-child) {
+    text-align: center;
+}
+
+/* CELULAR */
+
+@media (max-width: 650px) {
+
+    .tabela-resultados-receita,
+    .tabela-resultados-receita tbody,
+    .tabela-resultados-receita tr {
+        display: block;
+        width: 100%;
+    }
+
+    .tabela-resultados-receita thead {
+        display: none;
+    }
+
+    .tabela-resultados-receita tr {
+        margin-bottom: 14px;
+        padding: 12px;
+        background-color: white;
+        border: 1px solid #DCE5EA;
+        border-radius: 9px;
+    }
+
+    .tabela-resultados-receita td {
+        display: block;
+        width: 100%;
+        padding: 8px 0;
+        border: none;
+        text-align: left !important;
+    }
+
+    .tabela-resultados-receita td:first-child {
+        font-weight: 700;
+        color: #003D68;
+        border-bottom: 1px solid #DCE5EA;
+        padding-bottom: 12px;
+        margin-bottom: 8px;
+    }
+
+    .tabela-resultados-receita td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        color: #526473;
+        margin-bottom: 5px;
+    }
+}
+
+
+/* ======================================
+   RESULTADOS - AVALIAÇÃO EM PROCESSO
+====================================== */
+
+
+.resultado-card-avaliacao {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 12px;
+
+    padding: 22px;
+    margin-bottom: 16px;
+}
+
+
+.resultado-card-avaliacao:last-child {
+    margin-bottom: 0;
+}
+
+
+.resultado-card-avaliacao h4 {
+    margin: 0 0 20px;
+
+    color: #003D68;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* COMPARAÇÃO DAS NOTAS */
+
+.resultado-notas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+.resultado-nota-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+    padding: 16px;
+
+    background-color: #F3F6F8;
+    border: 1px solid #E5EBEF;
+    border-radius: 9px;
+}
+
+
+.resultado-nota-grupo span {
+    font-size: 12px;
+    color: #526473;
+}
+
+
+.resultado-nota-grupo strong {
+    color: #003D68;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+
+/* OBSERVAÇÕES TÉCNICAS */
+
+.resultado-observacao {
+    border-top: 1px solid #DCE5EA;
+    padding-top: 16px;
+}
+
+
+.resultado-observacao span {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #72818C;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+
+.resultado-observacao p {
+    margin: 0;
+
+    color: #344B5D;
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .resultado-card-avaliacao {
+        padding: 16px;
+    }
+
+    .resultado-notas {
+        gap: 8px;
+    }
+
+    .resultado-nota-grupo {
+        padding: 12px;
+    }
+
+    .resultado-nota-grupo strong {
+        font-size: 19px;
+    }
+}
+
+
+/* ======================================
+   RESULTADOS - SHELF-LIFE E PARECER
+====================================== */
+
+
+/* SUBTÍTULOS - SHELF-LIFE E PARECER TÉCNICO */
+
+.resultado-secao .resultado-subtitulo,
+.resultado-subtitulo {
+    margin: 25px 0 16px;
+
+    color: #003D68;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+
+/* CARTÕES DOS DIAS */
+
+.resultado-lista-shelf {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+
+.resultado-card-shelf {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+    padding: 18px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 10px;
+}
+
+
+
+.resultado-card-shelf span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #72818C;
+}
+
+
+
+.resultado-card-shelf strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: #003D68;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* COMENTÁRIOS LONGOS */
+
+.resultado-secao .resultado-linha strong {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ADAPTAÇÃO PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .resultado-lista-shelf {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .resultado-card-shelf {
+        padding: 15px;
+    }
+}
+
+/* BOTÃO GERAR PDF */
+
+
+.btn-gerar-pdf,
+#btnRegistrarPDF {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 11px 20px;
+
+    background-color: #F0F4F7;
+    color: #003D68;
+
+    border: 1px solid #B9CBD8;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+
+
+.btn-gerar-pdf:hover,
+#btnRegistrarPDF:hover {
+    background-color: #DCEAF3;
+    border-color: #003D68;
+}
+
+
+/* BOTÕES DO RODAPÉ NO CELULAR */
+
+@media (max-width: 600px) {
+    
+.modal-resultados-rodape {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 12px;
+    padding: 16px 32px;
+
+    background-color: #FFFFFF;
+    border-top: 1px solid #DCE5EA;
+}
+
+}
+
+
+/* ======================================
+   BOTÃO VER RESPOSTAS - PAINEL COMERCIAL
+====================================== */
+
+.btn-ver-respostas {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 16px;
+    min-height: 38px;
+
+    background-color: #DFEDF7;
+    color: #003D68;
+
+    border: 1px solid #003D68;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.btn-ver-respostas:hover {
+    background-color: #D1E5D7;
+    transform: translateY(-1px);
+}
+
+/* ACESSIBILIDADE PARA TECLADO */
+
+.btn-ver-respostas:focus-visible {
+    outline: 3px solid #B9CBD8;
+    outline-offset: 3px;
+}
+
+/* ADAPTAÇÃO PARA CELULARES */
+
+@media (max-width: 650px) {
+
+    .btn-ver-respostas {
+        min-height: 42px;
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+
+/* ======================================
+   MENU DE TRÊS PONTINHOS - PAINEL
+====================================== */
+
+/* COLUNA AÇÕES */
+
+.celula-acoes {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* BOTÃO DOS TRÊS PONTINHOS */
+
+.btn-menu-acoes {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    background-color: transparent;
+    color: #003D68;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-menu-acoes:hover,
+.btn-menu-acoes[aria-expanded="true"] {
+    background-color: #DFEDF7;
+    border-color: #D6E3D9;
+}
+
+.btn-menu-acoes:focus-visible {
+    outline: 3px solid #B9CBD8;
+    outline-offset: 2px;
+}
+
+/* MENU FLUTUANTE */
+
+.menu-acoes-flutuante {
+    position: fixed;
+    z-index: 5000;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 190px;
+    padding: 6px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 12px;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* OPÇÕES DO MENU */
+
+.item-menu-acoes {
+    display: block;
+    width: 100%;
+
+    padding: 11px 13px;
+
+    background: transparent;
+    color: #263D2D;
+
+    border: none;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.item-menu-acoes:hover,
+.item-menu-acoes:focus-visible {
+    background-color: #DFEDF7;
+    outline: none;
+}
+
+/* AÇÃO DE EXCLUIR */
+
+.item-menu-excluir {
+    margin-top: 5px;
+    padding-top: 13px;
+
+    color: #B42318;
+    border-top: 1px solid #DCE5EA;
+    border-radius: 0 0 7px 7px;
+}
+
+.item-menu-excluir:hover,
+.item-menu-excluir:focus-visible {
+    background-color: #FDECEB;
+}
+
+/* CELULARES */
+
+@media (max-width: 650px) {
+    .btn-menu-acoes {
+        width: 42px;
+        height: 42px;
+    }
+
+    .menu-acoes-flutuante {
+        width: 185px;
+    }
+
+    .item-menu-acoes {
+        min-height: 44px;
+    }
+}
+
+/* ==========================================
+   RELATÓRIO PDF - IMPRESSÃO A4
+========================================== */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    /* Esconde o painel comercial */
+    body > :not(#modalResultados) {
+        display: none !important;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: white !important;
+    }
+
+    /* Mostra somente a janela de resultados */
+    #modalResultados {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: white !important;
+        overflow: visible !important;
+    }
+
+    .modal-resultados-conteudo {
+        display: block !important;
+
+        width: 100% !important;
+        max-width: none !important;
+
+        height: auto !important;
+        max-height: none !important;
+
+        overflow: visible !important;
+
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    /* CABEÇALHO */
+
+    .modal-resultados-cabecalho {
+        padding: 18px 20px !important;
+        background-color: #003D68 !important;
+        color: white !important;
+
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    /* IDENTIFICAÇÃO DO CLIENTE */
+
+    .resultados-identificacao {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        padding: 18px 20px !important;
+        gap: 14px !important;
+
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    /* ÁREA PRINCIPAL DO RELATÓRIO */
+
+    .resultados-corpo {
+        display: block !important;
+
+        height: auto !important;
+        max-height: none !important;
+
+        padding: 15px 0 !important;
+        overflow: visible !important;
+    }
+
+    /* SEÇÕES: PODEM CONTINUAR EM OUTRA PÁGINA */
+
+    .resultado-secao {
+        display: block !important;
+
+        margin-bottom: 18px !important;
+        padding: 15px !important;
+
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    /* TÍTULOS NÃO DEVEM FICAR SOZINHOS */
+
+    .resultado-secao h3,
+    .resultado-secao h4,
+    
+.resultado-subtitulo {
+    margin: 25px 0 16px;
+
+    font-size: 15px;
+    font-weight: 600;
+    color: #003D68;
+}
+
+
+    /* MANTÉM CADA AVALIAÇÃO INTEIRA */
+
+    .resultado-card-avaliacao,
+    .resultado-card-shelf,
+    .resultado-nota-grupo {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .resultado-card-avaliacao {
+        margin-bottom: 12px !important;
+        padding: 14px !important;
+    }
+
+    /* MANTÉM AS NOTAS JUNTAS */
+
+    .resultado-notas {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px !important;
+    }
+
+    /* TABELA DE RECEITAS */
+
+    .tabela-resultados-receita {
+        display: table !important;
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    .tabela-resultados-receita thead {
+        display: table-header-group !important;
+    }
+
+    .tabela-resultados-receita tbody {
+        display: table-row-group !important;
+    }
+
+    .tabela-resultados-receita tr {
+        display: table-row !important;
+
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .tabela-resultados-receita th,
+    .tabela-resultados-receita td {
+        display: table-cell !important;
+        padding: 9px 8px !important;
+        text-align: left !important;
+    }
+
+    .tabela-resultados-receita td[data-label]::before {
+        display: none !important;
+    }
+
+    /* SHELF-LIFE */
+
+    .resultado-lista-shelf {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px !important;
+    }
+
+    /* LINHAS DO PARECER TÉCNICO */
+
+    .resultado-linha {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    /* OCULTA TODOS OS BOTÕES DA JANELA */
+
+    .btn-fechar-resultados,
+    .modal-resultados-rodape {
+        display: none !important;
+    }
+
+    /* PRESERVA AS CORES NO PDF */
+
+    #modalResultados,
+    #modalResultados * {
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+}
+
+
+
+/* ==========================================
+   HISTÓRICO DE RELATÓRIOS PDF
+   IDENTIDADE VISUAL HEALTHY BREAD
+========================================== */
+
+/* FUNDO DA JANELA */
+
+.modal-historico-pdf {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background-color: rgba(0, 30, 52, 0.48);
+}
+
+.modal-historico-pdf[hidden] {
+    display: none;
+}
+
+/* JANELA PRINCIPAL */
+
+.modal-historico-conteudo {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: 0 18px 48px rgba(0, 30, 52, 0.16);
+}
+
+/* CABEÇALHO */
+
+.modal-historico-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 24px 30px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+}
+
+.modal-historico-subtitulo {
+    margin: 0 0 8px;
+
+    color: #D8E4EC;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+}
+
+.modal-historico-cabecalho h2 {
+    margin: 0;
+
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* BOTÃO X */
+
+.btn-fechar-historico {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    background-color: transparent;
+    color: #FFFFFF;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.btn-fechar-historico:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* IDENTIFICAÇÃO DA EMPRESA */
+
+.historico-identificacao {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    padding: 24px 30px;
+
+    background-color: #F4F7F9;
+    border-bottom: 1px solid #E3EAF0;
+}
+
+.historico-identificacao > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.historico-identificacao span {
+    color: #72818C;
+    font-size: 12px;
+}
+
+.historico-identificacao strong {
+    color: #003D68;
+    font-size: 14px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+/* CONTEÚDO */
+
+.historico-corpo {
+    padding: 28px 30px;
+
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.historico-corpo h3 {
+    margin: 0 0 20px;
+
+    color: #003D68;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* LISTA DE VERSÕES */
+
+.historico-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ESTADO SEM RELATÓRIOS */
+
+.historico-vazio {
+    margin: 0;
+    padding: 22px;
+
+    background-color: #F7F9FA;
+    color: #72818C;
+
+    border: 1px dashed #CCD9E2;
+    border-radius: 10px;
+
+    font-size: 14px;
+    text-align: center;
+}
+
+/* CARTÕES DAS VERSÕES */
+
+.historico-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 17px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 10px;
+}
+
+.historico-item-info {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    gap: 6px;
+    min-width: 0;
+}
+
+.historico-item-info strong {
+    color: #003D68;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.historico-item-info span {
+    color: #72818C;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* BOTÃO ABRIR PDF */
+
+.btn-abrir-versao {
+    min-height: 40px;
+    padding: 10px 15px;
+
+    background-color: #DFEDF7;
+    color: #003D68;
+
+    border: 1px solid #B9CBD8;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.btn-abrir-versao:hover {
+    background-color: #DFEDF7;
+    border-color: #003D68;
+}
+
+/* VERSÃO MAIS RECENTE */
+
+.historico-item-recente {
+    background-color: #F0F6FA;
+    border-color: #B8D1E2;
+}
+
+/* RODAPÉ */
+
+.modal-historico-rodape {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 16px 30px;
+
+    background-color: #FFFFFF;
+    border-top: 1px solid #DCE5EA;
+}
+
+/* BOTÃO FECHAR */
+
+.btn-fechar-historico-rodape {
+    min-height: 42px;
+    padding: 11px 24px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+
+    border: 1px solid #003D68;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.btn-fechar-historico-rodape:hover {
+    background-color: #15557E;
+    border-color: #15557E;
+}
+
+
+/* ==========================================
+   HISTÓRICO PDF - CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .modal-historico-pdf {
+        padding: 12px;
+    }
+
+    .modal-historico-conteudo {
+        max-height: 95dvh;
+        border-radius: 12px;
+    }
+
+    .modal-historico-cabecalho {
+        padding: 20px 18px;
+    }
+
+    .modal-historico-cabecalho h2 {
+        font-size: 19px;
+    }
+
+    .historico-identificacao {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 20px 18px;
+    }
+
+    .historico-corpo {
+        padding: 20px 18px;
+    }
+
+    .historico-item {
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .btn-abrir-versao {
+        min-height: 44px;
+    }
+
+    .modal-historico-rodape {
+        padding: 15px 18px;
+    }
+
+    .btn-fechar-historico-rodape {
+        width: 100%;
+        min-height: 46px;
+    }
+}
+
+
+/* ==========================================
+   CARTÃO CLICÁVEL - SOLICITAÇÕES DE EDIÇÃO
+========================================== */
+
+.card-solicitacoes {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    appearance: none;
+}
+
+
+/* Cor de fundo da página ao passar o mouse */
+
+.card-solicitacoes:hover {
+    background-color: #F4F6F3;
+    border-color: #003D68;
+    transition: background-color 0.2s ease;
+}
+
+
+/* Destaque para navegação pelo teclado */
+
+.card-solicitacoes:focus-visible {
+    outline: 3px solid #B9CBD8;
+    outline-offset: 3px;
+}
+
+
+
+/* ==========================================
+   SOLICITAÇÕES DE EDIÇÃO - HEALTHY BREAD
+========================================== */
+
+/* FUNDO DA JANELA */
+
+.modal-solicitacoes {
+    position: fixed;
+    inset: 0;
+    z-index: 3500;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+    background-color: rgba(0, 30, 52, 0.48);
+}
+
+.modal-solicitacoes[hidden] {
+    display: none;
+}
+
+/* JANELA PRINCIPAL */
+
+.modal-solicitacoes-conteudo {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 16px;
+
+    overflow: hidden;
+    box-shadow: 0 18px 48px rgba(0, 30, 52, 0.16);
+}
+
+/* CABEÇALHO */
+
+.modal-solicitacoes-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 24px 30px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+}
+
+.modal-solicitacoes-subtitulo {
+    margin: 0 0 8px;
+
+    color: #D8E4EC;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+}
+
+.modal-solicitacoes-cabecalho h2 {
+    margin: 0;
+
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* BOTÃO X */
+
+#btnFecharModalSolicitacoes {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    background-color: transparent;
+    color: #FFFFFF;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+
+    font-size: 28px;
+    cursor: pointer;
+}
+
+#btnFecharModalSolicitacoes:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* CONTEÚDO */
+
+.modal-solicitacoes-corpo {
+    padding: 28px 30px;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.modal-solicitacoes-descricao {
+    margin: 0 0 22px;
+
+    color: #72818C;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* LISTA */
+
+#listaSolicitacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* QUANDO NÃO EXISTEM PEDIDOS */
+
+.solicitacoes-vazio {
+    margin: 0;
+    padding: 24px;
+
+    background-color: #F7F9FA;
+    color: #72818C;
+
+    border: 1px dashed #CCD9E2;
+    border-radius: 10px;
+
+    font-size: 14px;
+    text-align: center;
+}
+
+/* CARTÃO DA SOLICITAÇÃO */
+
+.solicitacao-item {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    padding: 20px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 12px;
+}
+
+.solicitacao-item-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.solicitacao-item-cabecalho strong {
+    color: #003D68;
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* STATUS PENDENTE */
+
+.solicitacao-status {
+    flex-shrink: 0;
+    padding: 6px 11px;
+
+    background-color: #FFF3DD;
+    color: #8A621B;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* IDENTIFICAÇÃO E DATA */
+
+.solicitacao-amostra,
+.solicitacao-data {
+    margin: 0;
+
+    color: #72818C;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* COMENTÁRIO DO CLIENTE */
+
+.solicitacao-motivo {
+    padding: 15px;
+
+    background-color: #F3F6F8;
+    border-left: 3px solid #003D68;
+    border-radius: 6px;
+}
+
+.solicitacao-motivo strong {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #003D68;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.solicitacao-motivo p {
+    margin: 0;
+
+    color: #526473;
+    font-size: 14px;
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* RODAPÉ */
+
+.modal-solicitacoes-rodape {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 16px 30px;
+
+    background-color: #FFFFFF;
+    border-top: 1px solid #DCE5EA;
+}
+
+/* BOTÃO FECHAR */
+
+#btnFecharSolicitacoesRodape {
+    min-height: 42px;
+    padding: 11px 24px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+
+    border: 1px solid #003D68;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+#btnFecharSolicitacoesRodape:hover {
+    background-color: #15557E;
+    border-color: #15557E;
+}
+
+
+/* ==========================================
+   ADAPTAÇÃO PARA CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .modal-solicitacoes {
+        padding: 12px;
+    }
+
+    .modal-solicitacoes-conteudo {
+        max-height: 95dvh;
+        border-radius: 12px;
+    }
+
+    .modal-solicitacoes-cabecalho {
+        padding: 20px 18px;
+    }
+
+    .modal-solicitacoes-cabecalho h2 {
+        font-size: 19px;
+    }
+
+    .modal-solicitacoes-corpo {
+        padding: 20px 18px;
+    }
+
+    .solicitacao-item {
+        padding: 16px;
+    }
+
+    .solicitacao-item-cabecalho {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .modal-solicitacoes-rodape {
+        padding: 15px 18px;
+    }
+
+    #btnFecharSolicitacoesRodape {
+        width: 100%;
+        min-height: 46px;
+    }
+}
+
+
+
+/* DESTAQUE AO PASSAR O MOUSE */
+
+button.card.card-solicitacoes {
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+button.card.card-solicitacoes:hover {
+    background-color: #D8EBDD !important;
+    border-color: #003D68 !important;
+    box-shadow: 0 4px 14px rgba(53, 107, 69, 0.20);
+    cursor: pointer;
+}
+
+
+
+/* ORGANIZAÇÃO DAS AÇÕES */
+
+.solicitacao-acoes {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding-top: 14px;
+    border-top: 1px solid #E5EBEF;
+}
+
+/* PADRÃO DOS BOTÕES */
+
+.btn-recusar-solicitacao,
+.btn-autorizar-solicitacao {
+    min-height: 42px;
+    padding: 11px 18px;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* RECUSAR */
+
+.btn-recusar-solicitacao {
+    background-color: #FFFFFF;
+    color: #A33D3D;
+    border: 1px solid #D7B0B0;
+}
+
+.btn-recusar-solicitacao:hover {
+    background-color: #FCEAEA;
+}
+
+/* AUTORIZAR */
+
+.btn-autorizar-solicitacao {
+    background-color: #003D68;
+    color: #FFFFFF;
+    border: 1px solid #003D68;
+}
+
+.btn-autorizar-solicitacao:hover {
+    background-color: #15557E;
+    border-color: #15557E;
+}
+
+
+@media (max-width: 600px) {
+    .solicitacao-acoes {
+        flex-direction: column;
+    }
+
+    .btn-recusar-solicitacao,
+    .btn-autorizar-solicitacao {
+        width: 100%;
+    }
+}
+
+
+
+/* ==========================================
+   HISTÓRICO DE SOLICITAÇÕES POR EMPRESA
+   IDENTIDADE VISUAL HEALTHY BREAD
+========================================== */
+
+/* FUNDO DA JANELA */
+
+.modal-historico-solicitacoes {
+    position: fixed;
+    inset: 0;
+    z-index: 3600;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background-color: rgba(0, 30, 52, 0.48);
+}
+
+.modal-historico-solicitacoes[hidden] {
+    display: none;
+}
+
+/* JANELA PRINCIPAL */
+
+.historico-solicitacoes-conteudo {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: 0 18px 48px rgba(0, 30, 52, 0.16);
+}
+
+/* CABEÇALHO */
+
+.historico-solicitacoes-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 24px 30px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+}
+
+.historico-solicitacoes-subtitulo {
+    margin: 0 0 8px;
+
+    color: #D8E4EC;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+}
+
+.historico-solicitacoes-cabecalho h2 {
+    margin: 0;
+
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* BOTÃO X */
+
+#btnFecharHistoricoSolicitacoes {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    background-color: transparent;
+    color: #FFFFFF;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+
+    font-size: 28px;
+    cursor: pointer;
+}
+
+#btnFecharHistoricoSolicitacoes:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* ÁREA PRINCIPAL */
+
+.historico-solicitacoes-corpo {
+    padding: 28px 30px;
+
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.historico-solicitacoes-descricao {
+    margin: 0 0 22px;
+
+    color: #72818C;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* LISTA DE EMPRESAS */
+
+#listaEmpresasSolicitacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* QUANDO NÃO HÁ SOLICITAÇÕES */
+
+.historico-solicitacoes-vazio {
+    margin: 0;
+    padding: 24px;
+
+    background-color: #F7F9FA;
+    color: #72818C;
+
+    border: 1px dashed #CCD9E2;
+    border-radius: 10px;
+
+    font-size: 14px;
+    text-align: center;
+}
+
+/* CARTÃO DA EMPRESA */
+
+.historico-empresa {
+    background-color: #FFFFFF;
+
+    border: 1px solid #DCE5EA;
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+/* BOTÃO COM O NOME DA EMPRESA */
+
+.historico-empresa-botao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    width: 100%;
+    padding: 18px 20px;
+
+    background-color: #F4F7F9;
+    border: none;
+
+    font-family: inherit;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.historico-empresa-botao:hover {
+    background-color: #DFEDF7;
+}
+
+.historico-empresa-botao:focus-visible {
+    outline: 2px solid #003D68;
+    outline-offset: -2px;
+}
+
+/* NOME E RESUMO DA EMPRESA */
+
+.historico-empresa-nome {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.historico-empresa-nome strong {
+    color: #003D68;
+    font-size: 15px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.historico-empresa-nome span {
+    color: #72818C;
+    font-size: 12px;
+}
+
+/* SETA DE EXPANSÃO */
+
+.historico-empresa-seta {
+    color: #003D68;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ÁREA EXPANDIDA */
+
+.historico-empresa-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 18px 20px;
+
+    background-color: #FFFFFF;
+    border-top: 1px solid #DCE5EA;
+}
+
+.historico-empresa-pedidos[hidden] {
+    display: none;
+}
+
+/* CADA SOLICITAÇÃO */
+
+.historico-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 16px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 10px;
+}
+
+.historico-pedido-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* DATA */
+
+.historico-pedido-data {
+    color: #72818C;
+    font-size: 12px;
+}
+
+/* STATUS PADRÃO */
+
+.historico-pedido-status {
+    padding: 6px 11px;
+
+    background-color: #EDF1F4;
+    color: #536575;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* SOLICITAÇÃO PENDENTE */
+
+.historico-pedido-status.pendente {
+    background-color: #FFF3DD;
+    color: #8A621B;
+}
+
+/* SOLICITAÇÃO AUTORIZADA */
+
+.historico-pedido-status.autorizada {
+    background-color: #DFEDF7;
+    color: #003D68;
+}
+
+/* SOLICITAÇÃO RECUSADA */
+
+.historico-pedido-status.recusada {
+    background-color: #FCEAEA;
+    color: #A33D3D;
+}
+
+/* IDENTIFICAÇÃO DA AMOSTRA */
+
+.historico-pedido-amostra {
+    color: #72818C;
+    font-size: 13px;
+}
+
+/* COMENTÁRIO DO CLIENTE */
+
+.historico-pedido-motivo {
+    margin: 0;
+    padding: 13px 15px;
+
+    background-color: #F3F6F8;
+    color: #526473;
+
+    border-left: 3px solid #003D68;
+    border-radius: 6px;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* RODAPÉ DA JANELA */
+
+.historico-solicitacoes-rodape {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 16px 30px;
+
+    background-color: #FFFFFF;
+    border-top: 1px solid #DCE5EA;
+}
+
+/* BOTÃO FECHAR */
+
+#btnFecharHistoricoSolicitacoesRodape {
+    min-height: 42px;
+    padding: 11px 24px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+
+    border: 1px solid #003D68;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+#btnFecharHistoricoSolicitacoesRodape:hover {
+    background-color: #15557E;
+    border-color: #15557E;
+}
+
+
+/* ==========================================
+   ADAPTAÇÃO PARA CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .modal-historico-solicitacoes {
+        padding: 12px;
+    }
+
+    .historico-solicitacoes-conteudo {
+        max-height: 95dvh;
+        border-radius: 12px;
+    }
+
+    .historico-solicitacoes-cabecalho {
+        padding: 20px 18px;
+    }
+
+    .historico-solicitacoes-cabecalho h2 {
+        font-size: 19px;
+    }
+
+    .historico-solicitacoes-corpo {
+        padding: 20px 18px;
+    }
+
+    .historico-empresa-botao {
+        padding: 16px;
+    }
+
+    .historico-empresa-pedidos {
+        padding: 14px;
+    }
+
+    .historico-pedido {
+        padding: 14px;
+    }
+
+    .historico-solicitacoes-rodape {
+        padding: 15px 18px;
+    }
+
+    #btnFecharHistoricoSolicitacoesRodape {
+        width: 100%;
+        min-height: 46px;
+    }
+}
+
+/* ========================================
+    HEALTHY BREAD - IDENTIDADE VISUAL
+======================================== */
+
+:root {
+    --hb-azul: #003D68;
+    --hb-cinza: #B1A7A2;
+    --hb-branco: #FFFFFF;
+}
+
+/* PAINEL LATERAL */
+
+.sidebar {
+    background: var(--hb-azul);
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* OPÇÕES DO MENU */
+
+.sidebar .menu-item {
+    color: var(--hb-branco);
+    transition: background-color 0.2s ease;
+}
+
+/* OPÇÃO SELECIONADA */
+
+.sidebar .menu-item.ativo {
+    background-color: rgba(225, 217, 213, 0.28);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 9px;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.sidebar .menu-item:hover:not(.ativo) {
+    background-color: rgba(225, 217, 213, 0.16);
+    border-radius: 9px;
+}
+
+/* RODAPÉ NO FINAL DO PAINEL */
+
+.sidebar .sidebar-footer {
+    position: static;
+    margin-top: auto;
+    padding-top: 24px;
+
+    color: var(--hb-cinza);
+    font-size: 12px;
+}
+
+/* ==========================================
+   LOGOMARCA - PAINEL LATERAL
+========================================== */
+
+.sidebar .logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 24px 12px 12px;
+}
+
+.sidebar .logo-simbolo {
+    display: block;
+    width: 58px;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* ==========================================
+   MENU LATERAL - ÍCONES MINIMALISTAS
+========================================== */
+
+.sidebar .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ÍCONES DISCRETOS */
+
+.sidebar .menu-item svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+
+    opacity: 0.85;
+}
+
+/* TEXTO DO MENU */
+
+.sidebar .menu-item span {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   HEALTHY BREAD - CARTÕES DE INDICADORES
+   ESTILO MODERNO E MINIMALISTA
+========================================== */
+
+.indicadores > .card {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 145px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    padding: 22px 24px;
+
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 61, 104, 0.20);
+    border-radius: 14px;
+
+    box-shadow: 0 3px 14px rgba(0, 61, 104, 0.04);
+
+    text-align: left;
+    font-family: inherit;
+}
+
+/* TÍTULO DO INDICADOR */
+
+.indicadores > .card > span {
+    color: #687580;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* NÚMERO PRINCIPAL */
+
+.indicadores > .card > h2 {
+    margin: 8px 0 5px;
+
+    color: #003d68;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* DESCRIÇÃO */
+
+.indicadores > .card > p {
+    margin: 0;
+
+    color: #879099;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* DESTAQUE DO CARTÃO CLICÁVEL */
+
+.indicadores > button.card.card-solicitacoes:hover {
+    background-color: #d8e7f2 !important;
+    border-color: #003D68 !important;
+    
+    box-shadow: 0 5px 18px rgba(0, 61, 104, 0.13);
+}
+
+/* ==========================================
+   HEALTHY BREAD - CABEÇALHO MINIMALISTA
+========================================== */
+
+/* ORGANIZAÇÃO DO CABEÇALHO */
+
+.conteudo > .cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    margin-bottom: 30px;
+}
+
+/* TÍTULO */
+
+.conteudo > .cabecalho h1 {
+    margin: 0 0 7px;
+
+    color: #003d68;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+/* DESCRIÇÃO */
+
+.conteudo > .cabecalho p {
+    margin: 0;
+
+    color: #77838D;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* BOTÃO NOVO FORMULÁRIO */
+
+.conteudo > .cabecalho .btn-primario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 44px;
+    padding: 12px 20px;
+
+    background-color: #003d68;
+    color: #ffffff;
+
+    border: 1px solid #003d68;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.conteudo > .cabecalho .btn-primario:hover {
+    background-color: #15557e;
+    border-color: #15557e;
+
+    box-shadow: 0 4px 12px rgba(0, 61, 104, 0.15);
+}
+
+/* ACESSIBILIDADE PELO TECLADO */
+
+.conteudo > .cabecalho .btn-primario:focus-visible {
+    outline: 3px solid #B1A7A2;
+    outline-offset: 3px;
+}
+
+/* ADAPTAÇÃO PARA CELULARES */
+
+@media (max-width: 680px) {
+
+    .conteudo > .cabecalho {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .conteudo > .cabecalho h1 {
+        font-size: 25px;
+    }
+
+    .conteudo > .cabecalho .btn-primario {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   HEALTHY BREAD - FORMULÁRIOS RECENTES
+   VISUAL MODERNO E MINIMALISTA
+========================================== */
+
+/* TÍTULO DA SEÇÃO */
+
+.secao-formularios .secao-titulo h2 {
+    margin: 0 0 6px;
+
+    color: #003D68;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.secao-formularios .secao-titulo p {
+    margin: 0 0 22px;
+
+    color: #77838d;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* CONTÊINER DA TABELA */
+
+.secao-formularios .tabela-container {
+    background-color: #FFFFFF;
+
+    border: 1px solid #dce5ea;
+    border-radius: 14px;
+
+    overflow-x: auto;
+}
+
+/* TABELA */
+
+.secao-formularios table {
+    width: 100%;
+    min-width: 620px;
+
+    border-collapse: collapse;
+
+    background-color: #ffffff;
+    font-family: inherit;
+}
+
+/* CABECALHO */
+
+.secao-formularios thead {
+    background-color: #f3f6f8;
+}
+
+.secao-formularios th {
+    padding: 17px 20px;
+
+    color: #003d68;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+
+    border-bottom: 1px solid #dce5ea;
+}
+
+/* LINHAS DOS CLIENTES */
+
+.secao-formularios td {
+    padding: 17px 20px;
+
+    color: #4d5d69;
+    font-size: 13px;
+    line-height: 1.5;
+
+    border-bottom: 1px solid #edf0f2;
+}
+
+/* REMOVE A BORDA DA ÚLTIMA LINHA */
+
+.secao-formularios tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* DESTAQUE DISCRETO AO PASSAR O MOUSE */
+
+.secao-formularios tbody tr:hover {
+    background-color: #f5f9fc;
+}
+
+.secao-formularios tbody tr:hover td {
+    background-color: transparent;
+}
+
+/* COLUNA DE AÇÕES */
+
+.secao-formularios th:last-child,
+.secao-formularios td:last-child {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ADAPTAÇÃO PARA TELAS MENORES */
+
+@media (max-width: 680px) {
+
+    .secao-formularios .secao-titulo h2 {
+        font-size: 20px;
+    }
+
+    .secao-formularios th,
+    .secao-formularios td {
+        padding: 14px 16px;
+    }
+}
+
+
+/* ==========================================
+   HEALTHY BREAD - ARMAZENAMENTO LOCAL
+   VISUAL MINIMALISTA
+========================================== */
+
+/* BARRA PRINCIPAL */
+
+.conteudo > .armazenamento {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    width: 100%;
+    padding: 18px 22px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 12px;
+
+    box-shadow: none;
+}
+
+/* INFORMAÇÕES DA PASTA */
+
+.conteudo > .armazenamento > div {
+    flex: 1;
+    min-width: 0;
+}
+
+/* TÍTULO */
+
+.conteudo > .armazenamento h3 {
+    margin: 0 0 5px;
+
+    color: #003D68;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* STATUS DA CONEXÃO */
+
+.conteudo > .armazenamento #statusPasta {
+    margin: 0;
+
+    color: #77838D;
+    font-size: 12px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* BOTÃO SELECIONAR PASTA */
+
+.conteudo > .armazenamento #btnSelecionarPasta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    min-height: 40px;
+
+    padding: 10px 17px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+
+    border: 1px solid #003D68;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+/* EFEITO HOVER */
+
+.conteudo > .armazenamento #btnSelecionarPasta:hover {
+    background-color: #15557E;
+    border-color: #15557E;
+}
+
+/* FOCO PELO TECLADO */
+
+.conteudo > .armazenamento #btnSelecionarPasta:focus-visible {
+    outline: 3px solid #B1A7A2;
+    outline-offset: 3px;
+}
+
+/* ADAPTAÇÃO PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .conteudo > .armazenamento {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+
+        padding: 18px;
+    }
+
+    .conteudo > .armazenamento #btnSelecionarPasta {
+        width: 100%;
+        min-height: 44px;
+    }
+}
+
+
+/* ==========================================
+   BORDA DA TABELA - HEALTHY BREAD
+========================================== */
+
+.secao-formularios .tabela-container {
+    border: 1px solid #B8C6CF;
+    border-radius: 14px;
+}
+
+/* Divisão entre as linhas */
+
+.secao-formularios td {
+    border-bottom-color: #E0E6EA;
+}
+
+
+/* ==========================================
+   HEALTHY BREAD - ETIQUETAS DE STATUS
+========================================== */
+
+.secao-formularios .status-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+
+    background-color: #F1F3F5;
+    color: #536575;
+}
+
+/* AGUARDANDO RESPOSTA */
+
+.secao-formularios .status-aguardando {
+    background-color: #EDF1F4;
+    color: #536575;
+}
+
+/* RESPONDIDO */
+
+.secao-formularios .status-respondido {
+    background-color: #DFEDF7;
+    color: #003D68;
+}
+
+/* ENCERRADO */
+
+.secao-formularios .status-encerrado {
+    background-color: #F0ECEA;
+    color: #756B67;
+}
+
+
+/* ==========================================
+   HEALTHY BREAD - BOTÃO DE AÇÕES
+   VISUAL MINIMALISTA
+========================================== */
+
+.secao-formularios .btn-menu-acoes {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    background-color: transparent;
+    color: #003D68;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 23px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* DESTAQUE AO PASSAR O MOUSE */
+
+.secao-formularios .btn-menu-acoes:hover {
+    background-color: #DFEDF7;
+    border-color: #C5D9E8;
+}
+
+/* DESTAQUE AO NAVEGAR PELO TECLADO */
+
+.secao-formularios .btn-menu-acoes:focus-visible {
+    outline: 2px solid #003D68;
+    outline-offset: 2px;
+}
+
+
+/* ==========================================
+   HEALTHY BREAD - MENU DOS TRÊS PONTINHOS
+   VISUAL MODERNO E MINIMALISTA
+========================================== */
+
+/* MENU FLUTUANTE */
+
+body > [role="menu"] {
+    min-width: 185px;
+    padding: 6px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #C8D5DE;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 24px rgba(0, 61, 104, 0.12);
+
+    font-family: inherit;
+}
+
+/* OPÇÕES DO MENU */
+
+body > [role="menu"] :is(button, a, [role="menuitem"]) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 38px;
+    padding: 10px 12px;
+
+    border: none;
+    border-radius: 7px;
+
+    background-color: transparent;
+    color: #344A5A;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+/* DESTAQUE AO PASSAR O MOUSE */
+
+body > [role="menu"] :is(button, a, [role="menuitem"]):hover {
+    background-color: #DFEDF7;
+    color: #003D68;
+}
+
+/* ACESSIBILIDADE */
+
+body > [role="menu"] :is(button, a, [role="menuitem"]):focus-visible {
+    outline: 2px solid #003D68;
+    outline-offset: -2px;
+}
+
+
+/* ==========================================
+   HEALTHY BREAD - REFINAMENTO DA SIDEBAR
+   VERSÃO 2
+========================================== */
+
+/* SIDEBAR */
+
+.sidebar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    width: 250px;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding-bottom: 78px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(255, 255, 255, 0.08),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(255, 255, 255, 0.05),
+            transparent 32%
+        ),
+        linear-gradient(
+            180deg,
+            #003D68 0%,
+            #00375E 100%
+        );
+}
+
+/* TEXTURA SUAVE */
+
+.sidebar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 22px 22px;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* GARANTE QUE O CONTEÚDO FIQUE ACIMA DA TEXTURA */
+
+.sidebar > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* LOGO COM MAIS PRESENÇA */
+
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 130px;
+    min-height: 130px;
+
+    margin: 26px auto 18px;
+    padding: 18px;
+
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 22px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.12),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        0 0 34px rgba(255, 255, 255, 0.14);
+
+    backdrop-filter: blur(2px);
+}
+
+/* BRILHO NO SÍMBOLO */
+
+.sidebar .logo-simbolo {
+    display: block;
+    width: 82px;
+    height: auto;
+    max-height: 96px;
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 6px rgba(255, 255, 255, 0.22))
+        drop-shadow(0 0 20px rgba(255, 255, 255, 0.16));
+}
+
+/* MENU */
+
+.sidebar .menu {
+    flex-shrink: 0;
+}
+
+/* RODAPÉ FIXO VISUALMENTE NO FINAL */
+
+.sidebar .sidebar-footer {
+    position: absolute !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 100%;
+    padding: 18px 12px 20px;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 11px;
+    font-weight: 400;
+    text-align: center;
+
+    background: rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(2px);
+}
+
+/* DESTAQUE DISCRETO PARA A LOGOMARCA */
+
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 124px;
+    min-height: 124px;
+
+    margin: 26px auto 18px;
+    padding: 18px;
+
+    box-sizing: border-box;
+
+    background-color: rgba(225, 217, 213, 0.10);
+
+    border: 1px solid rgba(225, 217, 213, 0.24);
+    border-radius: 18px;
+
+    box-shadow: 0 8px 24px rgba(0, 20, 40, 0.12);
+}
+
+/* TAMANHO DO SÍMBOLO OFICIAL */
+
+.sidebar .logo-simbolo {
+    display: block;
+
+    width: 78px;
+    height: auto;
+    max-height: 94px;
+
+    object-fit: contain;
+}
+
+/* MENU MANTIDO ABAIXO DA LOGO */
+
+.sidebar .menu {
+    flex-shrink: 0;
+}
+
+/* RODAPÉ NO FINAL DO PAINEL LATERAL */
+
+.sidebar .sidebar-footer {
+    position: static !important;
+
+    margin-top: auto !important;
+
+    flex-shrink: 0;
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 18px 12px 20px;
+
+    border-top: 1px solid rgba(225, 217, 213, 0.20);
+
+    color: #C7C5C6;
+    font-size: 11px;
+    font-weight: 400;
+    text-align: center;
+}
+
+
+/* ==========================================
+   HEALTHY BREAD - ACABAMENTO DA SIDEBAR
+========================================== */
+
+/* ORGANIZA A SIDEBAR EM TRÊS ÁREAS:
+   LOGO / MENU / RODAPÉ */
+
+
+.sidebar {
+    display: grid !important;
+
+    grid-template-rows:
+        auto
+        minmax(0, 1fr)
+        auto;
+
+    /* Acompanha a altura total do conteúdo */
+    height: auto;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    align-self: stretch;
+
+    padding-bottom: 0 !important;
+
+    position: relative;
+}
+
+/* LOGOMARCA NO TOPO */
+
+.sidebar .logo {
+    grid-row: 1;
+}
+
+/* MENU ABAIXO DA LOGOMARCA */
+
+.sidebar .menu {
+    grid-row: 2;
+    align-self: start;
+}
+
+/* RODAPÉ NO FINAL DA SIDEBAR */
+
+.sidebar .sidebar-footer {
+    position: static !important;
+
+    grid-row: 3;
+    align-self: end;
+
+    margin: 0 !important;
+
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    width: 100%;
+
+    padding: 18px 12px 20px;
+
+    border-top: 1px solid rgba(255,255,255,0.14);
+
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    font-size: 11px;
+}
+
+/* TEXTURA MAIS DISCRETA */
+
+.sidebar::before {
+    opacity: 0.75;
+}
+
+/* LINHA LUMINOSA NA BORDA DIREITA */
+
+.sidebar::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 3px;
+
+    background: linear-gradient(
+        180deg,
+        transparent 5%,
+        rgba(177,167,162,0.12) 18%,
+        rgba(210,226,238,0.55) 50%,
+        rgba(177,167,162,0.12) 82%,
+        transparent 90%
+    );
+
+    box-shadow:
+        -2px 0 12px rgba(175,210,235,0.12);
+
+    pointer-events: none;
+    z-index: 3;
+}
+
+
+/* ==========================================
+   HEALTHY BREAD - ACABAMENTO FINAL SIDEBAR
+========================================== */
+
+/* FUNDO AZUL COM PROFUNDIDADE */
+
+.sidebar {
+    background:
+        radial-gradient(
+            ellipse at 40% 12%,
+            rgba(255, 255, 255, 0.10),
+            transparent 42%
+        ),
+        linear-gradient(
+            165deg,
+            #003D68 0%,
+            #003A63 55%,
+            #002F51 100%
+        );
+}
+
+/* TEXTURA FINA NO FUNDO AZUL */
+
+.sidebar::before {
+    background-image:
+        repeating-linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.07) 0px,
+            rgba(255, 255, 255, 0.07) 1px,
+            transparent 1px,
+            transparent 9px
+        ),
+        repeating-linear-gradient(
+            45deg,
+            rgba(0, 18, 38, 0.12) 0px,
+            rgba(0, 18, 38, 0.12) 1px,
+            transparent 1px,
+            transparent 14px
+        );
+
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* COPYRIGHT CENTRALIZADO E MAIS ALTO */
+
+.sidebar .sidebar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 18px 12px 24px;
+
+    color: rgba(255, 255, 255, 0.76);
+    text-align: center;
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+
+/* ==========================================
+   HEALTHY BREAD - MENU E RODAPÉ
+   AJUSTES MINIMALISTAS
+========================================== */
+
+/* MENU CENTRALIZADO E MAIS ABAIXO */
+
+.sidebar .menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 10px;
+    width: 100%;
+
+    padding: 26px 12px 0;
+    box-sizing: border-box;
+}
+
+/* BOTÕES MAIORES E CENTRALIZADOS */
+
+
+.sidebar .menu .menu-item {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+
+    width: 100%;
+    max-width: 230px;
+    min-height: 52px;
+
+    padding: 14px 14px 14px 34px;
+    box-sizing: border-box;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+
+    border-radius: 10px;
+}
+
+
+/* ÍCONES */
+
+.sidebar .menu .menu-item svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* TEXTO DOS BOTÕES */
+
+.sidebar .menu .menu-item span {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+/* BOTÃO ATIVO */
+
+.sidebar .menu .menu-item.ativo {
+    background-color: rgba(225, 217, 213, 0.28);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+/* ==========================================
+   COPYRIGHT - AJUSTE DEFINITIVO
+========================================== */
+
+
+
+.sidebar .sidebar-footer,
+aside.sidebar > div:last-of-type {
+    position: absolute !important;
+
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: 16px !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 14px 14px 0 !important;
+
+    box-sizing: border-box;
+
+    text-align: center !important;
+
+    color: rgba(255, 255, 255, 0.76) !important;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.3;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    background: transparent;
+
+    z-index: 2;
+}
+
+
+/* ==========================================
+   HEALTHY BREAD - EXCLUSÃO PERMANENTE
+========================================== */
+
+.acoes-lixeira-botoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+
+/* BOTÃO EXCLUIR - ÍCONE DA LIXEIRA */
+
+.btn-excluir-definitivo {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    background: #FFF7F6;
+    color: #A63E3E;
+
+    border: 1px solid #E9C4C1;
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn-excluir-definitivo svg {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-excluir-definitivo:hover {
+    background: #FCEDEC;
+    border-color: #DFA8A2;
+    transform: translateY(-1px);
+}
+
+.btn-excluir-definitivo:focus-visible {
+    outline: 3px solid #B1A7A2;
+    outline-offset: 3px;
+}
+
+.btn-excluir-definitivo:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+@media (max-width: 600px) {
+    .acoes-lixeira-botoes {
+        justify-content: flex-start;
+    }
+}
+
+
+/* ==========================================
+   SELEÇÃO EM LOTE - LIXEIRA HEALTHY BREAD
+========================================== */
+
+.hb-lixeira-barra {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 14px;
+}
+
+.hb-lixeira-contador {
+    margin-right: auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: #526473;
+}
+
+.hb-lixeira-barra button {
+    min-height: 40px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hb-lixeira-restaurar {
+    background: #003D68;
+    color: #FFFFFF;
+    border: 1px solid #003D68;
+}
+
+.hb-lixeira-restaurar:not(:disabled):hover {
+    background: #15557E;
+}
+
+.hb-lixeira-excluir {
+    background: #FFF7F6;
+    color: #A63E3E;
+    border: 1px solid #E9C4C1;
+}
+
+.hb-lixeira-excluir:not(:disabled):hover {
+    background: #FCEDEC;
+}
+
+.hb-lixeira-barra button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.hb-lixeira-cabecalho,
+.hb-lixeira-celula {
+    width: 48px;
+    min-width: 48px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* ============================================
+    CHECKBOXES PERSONALIZADOS - LIXEIRA
+============================================ */
+
+.hb-lixeira-todos,
+.hb-lixeira-item {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+
+    margin: 0;
+
+    background: #ffffff;
+    border: 1.5px solid #B9CBD8;
+    border-radius: 6px;
+
+    display: inline-grid;
+    place-content: center;
+
+    vertical-align: middle;
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+/* QUANDO ESTIVER SELECIONADO */
+
+.hb-lixeira-todos:checked,
+.hb-lixeira-item:checked {
+    background: #003D68;
+    border-color: #003D68;
+}
+
+/* SÍMBOLO DE CHECK */
+
+.hb-lixeira-todos:checked::after,
+.hb-lixeira-item:checked::after {
+    content: "";
+
+    width: 5px;
+    height: 9px;
+
+    border-right: 2px solid #FFFFFF;
+    border-bottom: 2px solid #FFFFFF;
+
+    transform: rotate(45deg) translateY(-1px);
+}
+
+/* SELEÇÃO PARCIAL */
+
+.hb-lixeira-todos:indeterminate {
+    background: #003D68;
+    border-color: #003D68;
+}
+
+.hb-lixeira-todos:indeterminate::after {
+    content: "";
+
+    width: 9px;
+    height: 2px;
+
+    background: #FFFFFF;
+    border-radius: 2px;
+}
+
+/* FOCO PELO TECLADO */
+
+.hb-lixeira-todos:focus-visible,
+.hb-lixeira-item:focus-visible {
+    outline: 3px solid #B1A7A2;
+    outline-offset: 3px;
+}
+
+#listaExcluidos tr.hb-lixeira-selecionada {
+    background: #F2F7FB;
+}
+
+@media (max-width: 600px) {
+    .hb-lixeira-contador {
+        width: 100%;
+    }
+
+    .hb-lixeira-barra button {
+        flex: 1 1 auto;
+    }
+}
+
+
+/* ==========================================
+   HEALTHY BREAD - ESTRUTURA DA LIXEIRA
+   TABELA COM 5 COLUNAS
+========================================== */
+
+#telaLixeira {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Mantém a tabela dentro do cartão */
+
+#telaLixeira .tabela-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Estrutura da tabela */
+
+#telaLixeira table {
+    width: 100%;
+    min-width: 760px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* Alinhamento de cabeçalho e conteúdo */
+
+#telaLixeira table th,
+#telaLixeira table td {
+    box-sizing: border-box;
+    padding: 14px 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+/* COLUNA 1 - SELEÇÃO */
+
+#telaLixeira table th:nth-child(1),
+#telaLixeira table td:nth-child(1) {
+    width: 6%;
+    text-align: center;
+}
+
+/* COLUNA 2 - EMPRESA */
+
+#telaLixeira table th:nth-child(2),
+#telaLixeira table td:nth-child(2) {
+    width: 24%;
+}
+
+/* COLUNA 3 - CONTATO */
+
+#telaLixeira table th:nth-child(3),
+#telaLixeira table td:nth-child(3) {
+    width: 18%;
+}
+
+/* COLUNA 4 - STATUS ANTERIOR */
+
+#telaLixeira table th:nth-child(4),
+#telaLixeira table td:nth-child(4) {
+    width: 25%;
+}
+
+
+/* COLUNA 5 - AÇÕES */
+
+/* Centraliza o título sobre os dois botões */
+#telaLixeira table th:nth-child(5) {
+    width: 27%;
+    text-align: right;
+    padding-right: 100px;
+}
+
+/* Desloca os botões levemente para a direita */
+#telaLixeira table td:nth-child(5) {
+    width: 27%;
+    text-align: right;
+    padding-right: 50px;
+}
+
+
+/* Botões lado a lado */
+
+#telaLixeira .acoes-lixeira-botoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+/* Altura padronizada dos botões */
+
+#telaLixeira .btn-restaurar,
+#telaLixeira .btn-excluir-definitivo {
+    height: 42px;
+    flex-shrink: 0;
+}
+
+/* Ícone da lixeira permanece compacto */
+
+#telaLixeira .btn-excluir-definitivo {
+    width: 42px;
+    padding: 0;
+}
+
+/* Ajuste para telas menores */
+
+@media (max-width: 800px) {
+    #telaLixeira table th,
+    #telaLixeira table td {
+        padding: 12px 10px;
+    }
+}
+
+/* ===========================================
+   MÚLTIPLAS AMOSTRAS NO CADASTRO — HEALTHY BREAD
+=========================================== */
+.hb-lista-amostras-cadastro { display: grid; gap: 10px; margin-top: 8px; }
+.hb-linha-amostra-cadastro { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.hb-linha-amostra-cadastro .hb-input-amostra { flex: 1; min-width: 0; width: 100%; }
+.hb-remover-amostra { width: 40px; height: 40px; flex-shrink: 0; border: 1px solid #DCE5EA;
+    border-radius: 9px; background: #F7F9FB; color: #A63E3E; font: 600 21px Arial,sans-serif;
+    cursor: pointer; }
+.hb-remover-amostra:disabled { opacity: .35; cursor: not-allowed; }
+.hb-remover-amostra:not(:disabled):hover { background: #FFF0EF; }
+.hb-adicionar-amostra { margin-top: 12px; padding: 11px 15px; border: 1px solid #B9CBD8;
+    border-radius: 9px; color: #003D68; background: #EFF6FB; font: 600 13px Arial,sans-serif; cursor: pointer; }
+.hb-adicionar-amostra:hover { background: #DFEDF7; }
+.hb-ajuda-amostras { font-size: 12px; line-height: 1.5; color: #526473; margin-top: 8px; }
+
+/* Escolha da amostra antes de visualizar/imprimir seu relatório. */
+.hb-relatorio-amostras { padding: 15px; margin-bottom: 18px; background: #F3F7FA;
+    border: 1px solid #DCE5EA; border-radius: 12px; break-inside: avoid; }
+.hb-relatorio-amostras > strong { display: block; margin-bottom: 10px; font-size: 13px; color: #003D68; }
+.hb-relatorio-amostras-lista { display: flex; flex-wrap: wrap; gap: 8px; }
+.hb-relatorio-amostra-btn { padding: 9px 13px; border-radius: 8px; border: 1px solid #B9CBD8;
+    background: #FFF; color: #003D68; cursor: pointer; font-size: 12px; font-weight: 600; }
+.hb-relatorio-amostra-btn.ativo { background: #003D68; color: #FFF; border-color: #003D68; }
+@media print { .hb-relatorio-amostras { display: none !important; } }
+
+/* ===========================================
+   SEGMENTO DE CADA AMOSTRA — CADASTRO
+=========================================== */
+.hb-linha-amostra-cadastro .hb-select-segmento {
+    width: 190px;
+    max-width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #B9CBD8;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #003D68;
+    font: 500 13px Arial, sans-serif;
+    flex: 0 1 190px;
+}
+.hb-linha-amostra-cadastro .hb-select-segmento:focus-visible {
+    outline: 3px solid #B1A7A2;
+    outline-offset: 2px;
+}
+@media (max-width: 680px) {
+    .hb-linha-amostra-cadastro { display: grid; grid-template-columns: minmax(0,1fr) 42px; }
+    .hb-linha-amostra-cadastro .hb-input-amostra { grid-column: 1; grid-row: 1; }
+    .hb-linha-amostra-cadastro .hb-select-segmento { grid-column: 1; grid-row: 2; width: 100%; }
+    .hb-linha-amostra-cadastro .hb-remover-amostra { grid-column: 2; grid-row: 1 / 3; }
+}
+
+
+/* ==========================================
+   SOLICITAÇÕES - EXCLUSÃO DE PEDIDOS / EMPRESAS
+========================================== */
+
+.historico-empresa-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    background: #F4F7F9;
+}
+
+/* Mantém toda a área do nome clicável para expandir. */
+.historico-empresa-cabecalho > .historico-empresa-botao {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+}
+
+.hb-excluir-historico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    color: #A63E3E;
+    background: #FFF7F6;
+    border: 1px solid #E9C4C1;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+
+.hb-excluir-historico svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+}
+
+.hb-excluir-historico:hover:not(:disabled) {
+    background: #FCEDEC;
+    border-color: #DFA8A2;
+}
+
+.hb-excluir-historico:focus-visible {
+    outline: 3px solid #B1A7A2;
+    outline-offset: 2px;
+}
+
+.hb-excluir-historico:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.hb-excluir-historico-empresa {
+    margin-right: 14px;
+}
+
+.hb-historico-pedido-acoes {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-left: auto;
+}
+
+.hb-excluir-historico-pedido {
+    width: 34px;
+    height: 34px;
+}
+
+.hb-excluir-historico-pedido svg {
+    width: 15px;
+    height: 15px;
+}
+
+@media (max-width: 600px) {
+    .historico-empresa-cabecalho {
+        gap: 4px;
+    }
+    .hb-excluir-historico-empresa {
+        margin-right: 10px;
+    }
+    .hb-historico-pedido-acoes {
+        gap: 6px;
+    }
+}
+
+
+/* ==========================================
+   SELEÇÃO MÚLTIPLA - FORMULÁRIOS RECENTES
+========================================== */
+
+.hb-formularios-contador {
+    margin: 14px 0 12px;
+
+    color: #526473;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* TABELA COM CINCO COLUNAS */
+
+.secao-formularios table {
+    min-width: 760px;
+    table-layout: fixed;
+}
+
+.secao-formularios table th:nth-child(1),
+.secao-formularios table td:nth-child(1) {
+    width: 6%;
+    padding: 12px 8px;
+    text-align: center;
+}
+
+.secao-formularios table th:nth-child(2),
+.secao-formularios table td:nth-child(2) {
+    width: 29%;
+}
+
+.secao-formularios table th:nth-child(3),
+.secao-formularios table td:nth-child(3) {
+    width: 23%;
+}
+
+.secao-formularios table th:nth-child(4),
+.secao-formularios table td:nth-child(4) {
+    width: 25%;
+}
+
+.secao-formularios table th:nth-child(5),
+.secao-formularios table td:nth-child(5) {
+    width: 17%;
+    text-align: center;
+}
+
+/* LINHA SELECIONADA */
+
+.secao-formularios tr.hb-formulario-selecionado {
+    background-color: #F2F7FB;
+}
+
+
+/* BOTÃO DE EXCLUSÃO EM LOTE - PAINEL */
+
+.hb-botao-exclusao-lote {
+    margin-bottom: 16px;
+    padding: 10px 16px;
+    border: 1px solid #003D68;
+    border-radius: 8px;
+    background: #003D68;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.hb-botao-exclusao-lote:hover:not(:disabled) {
+    background: #005184;
+}
+
+.hb-botao-exclusao-lote:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

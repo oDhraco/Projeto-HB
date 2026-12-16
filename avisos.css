@@ -1,0 +1,144 @@
+
+/* ==========================================
+   HEALTHY BREAD - JANELAS DE MENSAGEM
+========================================== */
+
+.hb-dialogo {
+    width: min(440px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 16px;
+
+    color: #344B5D;
+    font-family: Arial, sans-serif;
+
+    box-shadow: 0 20px 55px rgba(0, 30, 52, 0.20);
+    overflow: auto;
+}
+
+.hb-dialogo::backdrop {
+    background: rgba(0, 30, 52, 0.52);
+}
+
+/* CONTEÚDO */
+
+.hb-dialogo-conteudo {
+    padding: 28px;
+}
+
+.hb-dialogo-titulo {
+    margin: 0 0 12px;
+
+    color: #003D68;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.hb-dialogo-mensagem {
+    margin: 0;
+
+    color: #526473;
+    font-size: 14px;
+    line-height: 1.7;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* BOTÕES */
+
+.hb-dialogo-acoes {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 26px;
+    padding-top: 18px;
+
+    border-top: 1px solid #E5EBEF;
+}
+
+.hb-dialogo-botao {
+    min-height: 42px;
+    padding: 11px 20px;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.hb-dialogo-botao-primario {
+    background: #003D68;
+    border: 1px solid #003D68;
+    color: #FFFFFF;
+}
+
+.hb-dialogo-botao-primario:hover {
+    background: #15557E;
+    border-color: #15557E;
+}
+
+.hb-dialogo-botao-secundario {
+    background: #FFFFFF;
+    border: 1px solid #CCD9E2;
+    color: #526473;
+}
+
+.hb-dialogo-botao-secundario:hover {
+    background: #F0F4F7;
+}
+
+.hb-dialogo-botao:focus-visible {
+    outline: 3px solid #B1A7A2;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   HEALTHY BREAD - JANELA DE LINK
+========================================== */
+
+.hb-dialogo-link {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 20px;
+    padding: 13px 14px;
+
+    background-color: #F3F6F8;
+    color: #344B5D;
+
+    border: 1px solid #CBD9E2;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.hb-dialogo-link:focus {
+    outline: none;
+    border-color: #003D68;
+    box-shadow: 0 0 0 3px rgba(0, 61, 104, 0.10);
+}
+
+.hb-dialogo-status {
+    min-height: 18px;
+    margin-top: 10px;
+
+    color: #003D68;
+    font-size: 12px;
+    font-weight: 500;
+}

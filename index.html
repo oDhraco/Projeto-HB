@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Healthy Bread | Painel Comercial</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="avisos.css">
+    <script src="avisos.js" defer></script>
+
+    <link rel="stylesheet" href="cursor.css">
+
+</head>
+
+<body>
+
+    <div class="app">
+    
+        <!-- MENU LATERAL -->
+         <aside class="sidebar">
+
+            <div class="logo">
+                <img
+                    src="healthy_bread_simbolo_cinza.png"
+                    alt="Healthy Bread"
+                    class="logo-simbolo"
+                >
+            </div>
+
+            
+<nav class="menu">
+
+    <!-- PAINEL GERAL -->
+    <a href="#" class="menu-item ativo">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+
+        <span>Painel Geral</span>
+    </a>
+
+    <!-- SOLICITAÇÕES -->
+    <a href="#"
+       class="menu-item"
+       id="menuSolicitacoes">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+            <rect x="5" y="4" width="14" height="17" rx="2"/>
+            <path d="M9 4.5V3h6v1.5"/>
+            <path d="M9 10h6"/>
+            <path d="M9 14h6"/>
+        </svg>
+
+        <span>Solicitações</span>
+    </a>
+
+    <!-- LIXEIRA -->
+    <a href="#"
+       class="menu-item"
+       id="menuLixeira">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+            <path d="M4 7h16"/>
+            <path d="M10 4h4"/>
+            <path d="M6 7l1 14h10l1-14"/>
+            <path d="M10 11v6"/>
+            <path d="M14 11v6"/>
+        </svg>
+
+        <span>Lixeira</span>
+    </a>
+
+</nav>
+
+
+            <div class="sidebar-fooster">
+                Healthy Bread © 2026
+            </div>
+
+         </aside>
+
+         <!-- CONTEÚDO PRINCIPAL -->
+          <main class="conteudo">
+
+            <header class="cabecalho">
+                <div>
+                    <h1>Painel Comercial</h1>
+                    <p>Gerencie os testes de amostras dos clientes.</p>
+                </div>
+
+                <button class="btn-primario">
+                    + Novo Formulário
+                </button>
+            </header>
+
+            <!-- INDICADORES -->
+             <section class="indicadores">
+
+                <div class="card">
+                    <span>Total de Formulários</span>
+                    <h2>0</h2>
+                    <p>Formulários cadastrados</p>
+                </div>
+
+                <div class="card">
+                    <span>Aguardando Resposta</span>
+                    <h2 id="totalAguardando">0</h2>
+                    <p>Clientes pendentes</p>
+                </div>
+
+                <div class="card">
+                    <span>Respondidos</span>
+                    <h2 id="totalRespondidos">0</h2>
+                    <p>Testes Finalizados</p>
+                </div>
+
+                
+<!-- CARTÃO DE SOLICITAÇÕES DE EDIÇÃO -->
+
+<button
+    type="button"
+    class="card card-solicitacoes"
+    id="btnAbrirSolicitacoes"
+    aria-haspopup="dialog">
+
+    <span>Solicitações de Edição</span>
+
+    <h2 id="totalSolicitacoes">0</h2>
+
+    <p>Aguardando autorização</p>
+
+</button>
+
+
+             </section>
+
+             <!-- LISTA DE FORMULÁRIOS -->
+              <section class="secao-formularios">
+
+                <div class="secao-titulo">
+                    <h2>Formulários Recentes</h2>
+                    <p>Acompanhe os formulários enviados aos clientes</p>
+                </div>
+
+                <div
+                    id="hbContadorFormularios"
+                    class="hb-formularios-contador"
+                    aria-live="polite"
+                >
+                    0 selecionados
+                </div>
+
+                <button
+                    type="button"
+                    id="hbMoverSelecionadosLixeira"
+                    class="hb-botao-exclusao-lote"
+                    disabled
+                >
+                    Mover selecionados para a lixeira
+                </button>
+
+                <div class="tabela-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input
+                                        type="checkbox"
+                                        id="hbSelecionarTodosFormularios"
+                                        class="hb-lixeira-todos"
+                                        aria-label="Selecionar Todos os formulários"
+                                    >
+                                </th>
+                                <th>Empresa</th>
+                                <th>Contato</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaFormularios">
+                            <tr>
+                                <td colspan="5" class="tabela-vazia">
+                                    Nenhum formulário cadastrado ainda.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+              </section>
+
+              <!-- CONFIGURAÇÃO DO ARMAZENAMENTO -->
+
+              <section class="armazenamento">
+                <div>
+                    <h3>Armazenamento local</h3>
+                    <p id="statusPasta">
+                        Nenhuma pasta selecionada
+                    </p>
+                </div>
+
+                <button type="button" id="btnSelecionarPasta">
+                    Selecionar Pasta
+                </button>
+              </section>
+
+              <!-- TELA DA LIXEIRA -->
+
+              <section class="tela-lixeira" id="telaLixeira">
+
+                <div class="lixeira-cabecalho">
+                    <div>
+                        <h2>Lixeira</h2>
+                        <p>Consulte e restaure formulários excluídos.</p>
+                    </div>
+
+                    <button type="button" id="btnVoltarLixeira">
+                        Voltar ao Painel
+                    </button>
+                </div>
+
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Empresa</th>
+                                <th>Contato</th>
+                                <th>Status anterior</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaExcluidos">
+                            <tr>
+                                <td colspan="4" class="tabela-vazia">
+                                    Nenhum formulário excluído.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                    
+              </section>
+
+              <!-- TELA DE NOVO FORMULÁRIO -->
+
+              <section class="tela-novo-formulario" id="telaNovoFormulario">
+
+                <div class="formulario-cabecalho">
+                    <h2>Novo Formulário</h2>
+                    <p>Cadastre o cliente e todas as amostras que serão avaliadas.</p>
+                </div>
+
+                <form id="formNovoCliente">
+
+                    <div class="campo">
+                        <label for="empresa">Nome da empresa</label>
+                        <input
+                            type="text"
+                            id="empresa"
+                            placeholder="Ex.: Panificadora ABC"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="contato">Nome do Contato</label>
+                        <input
+                            type="text"
+                            id="contato"
+                            placeholder="Ex.: João Silva"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo hb-cadastro-amostras">
+                        <label for="amostra">Amostras para avaliação</label>
+                        <div id="listaAmostrasCadastro" class="hb-lista-amostras-cadastro">
+                            <div class="hb-linha-amostra-cadastro">
+                                <input type="text" id="amostra" class="hb-input-amostra"
+                                    placeholder="Ex.: Conservante HB-01 / lote A" required maxlength="120"
+                                    aria-label="Amostra 1">
+                                <select class="hb-select-segmento" required aria-label="Segmento da amostra 1">
+                                    <option value="panificacao">Panificação</option>
+                                    <option value="confeitaria">Confeitaria</option>
+                                    <option value="massas">Massas</option>
+                                    <option value="outros">Outros produtos</option>
+                                </select>
+                                <button type="button" class="hb-remover-amostra" aria-label="Remover amostra" disabled>×</button>
+                            </div>
+                        </div>
+                        <button type="button" id="btnAdicionarAmostra" class="hb-adicionar-amostra">
+                            + Adicionar outra amostra
+                        </button>
+                        <p class="hb-ajuda-amostras">Escolha o segmento de cada amostra. É possível combinar segmentos diferentes no mesmo cliente; cada produto receberá perguntas específicas.</p>
+                    </div>
+
+                    <div class="formulario-acoes">
+                        <button type="button" class="btn-cancelar">
+                            Cancelar
+                        </button>
+                        
+                        <button type="submit" class="btn-primario">
+                            Gerar Link
+                        </button>
+                    </div>
+                    
+                </form>
+                
+              </section>
+
+          </main>
+
+        </div>
+<!-- JANELA DE DETALHES DO CLIENTE -->
+
+<div class="modal" id="modalCliente">
+
+    <div class="modal-conteudo">
+
+        <div class="modal-cabecalho">
+            <h2>Detalhes do Cliente</h2>
+
+            <button type="button" id="fecharModal">
+                &times;
+            </button>
+        </div>
+
+        <div class="modal-informacoes">
+            <p><strong>Empresa:</strong> <span id="detalheEmpresa"></span></p>
+            
+            <p><strong>Contato:</strong> <span id="detalheContato"></span></p>
+
+            <p><strong>Amostra:</strong> <span id="detalheAmostra"></span></p>
+
+            <p><strong>Status:</strong> <span id="detalheStatus"></span></p>
+
+            <p><strong>Data de cadastro:</strong> <span id="detalheData"></span></p>
+        </div>
+
+        <div class="modal-rodape">
+            <button type="button" class="btn-primario" id="btnFecharDetalhes">
+                Fechar
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- BIBLIOTECA PARA GERAR ARQUIVOS PDF --> 
+<script src="bibliotecas/html2pdf.bundle.min.js"></script>
+
+<!-- NOVO GERADOR DE PDF COM TEXTO NATIVO -->
+<script src="bibliotecas/jspdf.umd.min.js"></script>
+
+
+        <!-- JAVASCRIPT DO PAINEL COMERCIAL -->
+        <script src="script.js"></script>
+
+<!-- ===================================
+    JANELA DE RESULTADOS DOS TESTES
+======================================= -->
+
+<div class="modal-resultados" id="modalResultados" hidden>
+
+    <div class="modal-resultados-conteudo">
+
+        <!-- CABEÇALHO -->
+
+        <div class="modal-resultados-cabecalho">
+
+            <div>
+                <p class="modal-resultados-subtitulo">
+                    HEALTHY BREAD | RELATÓRIO TÉCNICO
+                </p>
+
+                <h2>Resultados do Teste</h2>
+            </div>
+
+            <button
+                type="button"
+                class="btn-fechar-resultados"
+                id="btnFecharResultados"
+                aria-label="Fechar resultados">
+                &times;
+            </button>
+
+        </div>
+
+        <!-- IDENTIFICAÇÃO -->
+
+        <div class="resultados-identificacao">
+
+            <div>
+                <span>Empresa</span>
+                <strong id="resultadoEmpresa">-</strong>
+            </div>
+
+            <div>
+                <span>Contato</span>
+                <strong id="resultadoContato">-</strong>
+            </div>
+
+            <div>
+                <span>Amostra</span>
+                <strong id="resultadoAmostra">-</strong>
+            </div>
+
+            <div>
+                <span>Versão</span>
+                <strong id="resultadoVersao">-</strong>
+            </div>
+
+        </div>
+
+        <!-- CONTEÚDO DAS RESPOSTAS -->
+
+        <div
+            class="resultados-corpo"
+            id="resultadosCorpo">
+        </div>
+
+        <!-- RODAPÉ -->
+
+        
+<!-- RODAPÉ DA JANELA DE RESULTADOS -->
+
+<div class="modal-resultados-rodape">
+
+    <button
+        type="button"
+        class="btn-gerar-pdf"
+        id="btnGerarPDF">
+        Gerar PDF
+    </button>
+
+    <button
+        type="button"
+        class="btn-gerar-pdf"
+        id="btnRegistrarPDF">
+        Registrar PDF
+    </button>
+
+    <button
+        type="button"
+        class="btn-fechar-resultados-rodape"
+        id="btnFecharResultadosRodape">
+        Fechar
+    </button>
+
+</div>
+
+
+    </div>
+    
+</div>
+
+
+<!-- ======================================
+     HISTÓRICO DE RELATÓRIOS PDF
+====================================== -->
+
+<div class="modal-historico-pdf"
+     id="modalHistoricoPDF"
+     hidden>
+
+    <div class="modal-historico-conteudo"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="tituloHistoricoPDF">
+
+        <!-- CABEÇALHO -->
+
+        <div class="modal-historico-cabecalho">
+
+            <div>
+                <p class="modal-historico-subtitulo">
+                    HEALTHY BREAD | RELATÓRIOS
+                </p>
+
+                <h2 id="tituloHistoricoPDF">
+                    Histórico de Relatórios
+                </h2>
+            </div>
+
+            <button
+                type="button"
+                class="btn-fechar-historico"
+                id="btnFecharHistoricoPDF"
+                aria-label="Fechar histórico de relatórios">
+                &times;
+            </button>
+
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO CLIENTE -->
+
+        <div class="historico-identificacao">
+
+            <div>
+                <span>Empresa</span>
+                <strong id="historicoEmpresa">—</strong>
+            </div>
+
+            <div>
+                <span>Amostra</span>
+                <strong id="historicoAmostra">—</strong>
+            </div>
+
+        </div>
+
+        <!-- LISTA DE VERSÕES -->
+
+        <div class="historico-corpo">
+
+            <h3>Versões disponíveis</h3>
+
+            <div class="historico-lista"
+                 id="historicoListaPDF">
+
+                <p class="historico-vazio">
+                    Nenhum relatório carregado.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RODAPÉ -->
+
+        <div class="modal-historico-rodape">
+
+            <button
+                type="button"
+                class="btn-fechar-historico-rodape"
+                id="btnFecharHistoricoRodape">
+                Fechar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     SOLICITAÇÕES DE EDIÇÃO - COMERCIAL
+====================================== -->
+
+<div id="modalSolicitacoes" class="modal-solicitacoes" hidden>
+
+    <div class="modal-solicitacoes-conteudo"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="tituloModalSolicitacoes">
+
+        <!-- CABEÇALHO -->
+
+        <div class="modal-solicitacoes-cabecalho">
+
+            <div>
+                <p class="modal-solicitacoes-subtitulo">
+                    HEALTHY BREAD | COMERCIAL
+                </p>
+
+                <h2 id="tituloModalSolicitacoes">
+                    Solicitações de Edição
+                </h2>
+            </div>
+
+            <button type="button"
+                    id="btnFecharModalSolicitacoes"
+                    aria-label="Fechar solicitações">
+                &times;
+            </button>
+
+        </div>
+
+        <!-- CORPO -->
+
+        <div class="modal-solicitacoes-corpo">
+
+            <p class="modal-solicitacoes-descricao">
+                Consulte os pedidos de correção enviados
+                pelos clientes.
+            </p>
+
+            <div id="listaSolicitacoes">
+
+                <p class="solicitacoes-vazio">
+                    Nenhuma solicitação carregada.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RODAPÉ -->
+
+        <div class="modal-solicitacoes-rodape">
+
+            <button type="button"
+                    id="btnFecharSolicitacoesRodape">
+                Fechar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     HISTÓRICO DE SOLICITAÇÕES POR EMPRESA
+====================================== -->
+
+<div id="modalHistoricoSolicitacoes"
+     class="modal-historico-solicitacoes"
+     hidden>
+
+    <div class="historico-solicitacoes-conteudo"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="tituloHistoricoSolicitacoes">
+
+        <!-- CABEÇALHO -->
+
+        <div class="historico-solicitacoes-cabecalho">
+
+            <div>
+                <p class="historico-solicitacoes-subtitulo">
+                    HEALTHY BREAD | COMERCIAL
+                </p>
+
+                <h2 id="tituloHistoricoSolicitacoes">
+                    Histórico de Solicitações
+                </h2>
+            </div>
+
+            <button
+                type="button"
+                id="btnFecharHistoricoSolicitacoes"
+                aria-label="Fechar histórico">
+                &times;
+            </button>
+
+        </div>
+
+        <!-- CORPO -->
+
+        <div class="historico-solicitacoes-corpo">
+
+            <p class="historico-solicitacoes-descricao">
+                Selecione uma empresa para consultar
+                todas as solicitações de edição
+                registradas.
+            </p>
+
+            <div id="listaEmpresasSolicitacoes">
+
+                <p class="historico-solicitacoes-vazio">
+                    Nenhuma empresa carregada.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RODAPÉ -->
+
+        <div class="historico-solicitacoes-rodape">
+
+            <button
+                type="button"
+                id="btnFecharHistoricoSolicitacoesRodape">
+                Fechar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>

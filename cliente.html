@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Healthy Bread | Teste de Amostras</title>
+
+    <link rel="stylesheet" href="cliente.css">
+
+    <link rel="stylesheet" href="avisos.css">
+    <script src="avisos.js" defer></script>
+
+    <link rel="stylesheet" href="cursor.css">
+
+</head>
+
+<body>
+
+    <main class="pagina-cliente">
+
+        <!-- CABEÇALHO -->
+
+        <header class="cliente-cabecalho">
+
+            <img
+                src="healthy_bread_simbolo_cinza.png"
+                alt="Símbolo da Healthy Bread"
+                class="Cliente-logo-simbolo"
+            >
+
+            <div class="cliente-cabecalho-texto">
+                <h1>Acompanhamento Técnico</h1>
+                <p>Formulário de avaliação de amostras</p>
+            </div>
+
+        </header>
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="cliente-apresentacao">
+            <h2>Acompanhamento de Testes</h2>
+
+            <p>
+                Bem-vindo ao formulário de acompanhamento
+                de testes de amostras da Healthy Bread.
+            </p>
+        </section>
+
+        <!-- IDENTIFICAÇÃO -->
+
+        <section class="cliente-identificacao">
+            <h3>Identificação do Cliente</h3>
+
+            <div class="informacao">
+                <span>Empresa</span>
+                <strong id="nomeEmpresa">Carregando...</strong>
+            </div>
+
+            <div class="informacao">
+                <span>Responsável</span>
+                <strong id="nomeContato">Carregando...</strong>
+            </div>
+
+            <div class="informacao">
+                <span>Amostra</span>
+                <strong id="nomeAmostra">Carregando...</strong>
+            </div>
+        </section>
+
+        <!-- CONEXÃO LOCAL PARA TESTES -->
+
+        <section class="cliente-conexao" id="clienteConexao">
+
+            <h3>Carregar identificação</h3>
+
+            <p>
+                Para esta versão de testes, selecione a pasta
+                Dados da Healthy Bread
+            </p>
+
+            <button type="button" id="btnCarregarCliente">
+                Selecionar pasta Dados
+            </button>
+
+            <p id="mensagemCliente" role="status">
+                Aguardando identificação do formulário.
+            </p>
+
+        </section>
+
+        <!-- FORMULÁRIO TÉCNICO -->
+
+        <section class="cliente-formulario" id="formularioTecnico">
+
+            <!-- NAVEGAÇÃO DAS AMOSTRAS (visível somente com várias amostras) -->
+            <div id="hbPainelAmostras" class="hb-painel-amostras" hidden>
+                <div class="hb-amostras-cabecalho">
+                    <div>
+                        <span class="hb-amostras-legenda">AVALIAÇÃO POR AMOSTRA</span>
+                        <h3 id="hbTituloAmostra">Amostra 1</h3>
+                    </div>
+                    <span id="hbContagemAmostras" class="hb-contagem-amostras"></span>
+                </div>
+                <div id="hbListaAmostras" class="hb-lista-amostras" aria-label="Selecionar amostra"></div>
+                <p class="hb-ajuda-progresso">Cada amostra possui suas próprias cinco etapas. As respostas são enviadas juntas ao concluir todas.</p>
+            </div>
+
+            <!-- INDICADOR DE PROGRESSO -->
+
+            <div class="progresso-container">
+
+                <div class="progresso-info">
+                    <span id="etapaAtual">Etapa 1 de 5</span>
+                    <span id="porcentagemProgresso">20%</span>
+                </div>
+
+                <div class="barra-progresso">
+                    <div class="progresso-preenchido"
+                        id="progressoPreenchido">
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="hbModeloVisivel" class="hb-modelo-visivel" aria-live="polite" hidden></div>
+            
+            
+<!-- INDICADOR DE SALVAMENTO AUTOMÁTICO -->
+<div
+    id="hbStatusRascunho"
+    class="hb-status-rascunho"
+    role="status"
+    aria-live="polite"
+    hidden
+>
+    <span class="hb-status-ponto" aria-hidden="true"></span>
+    <span id="hbStatusRascunhoTexto"></span>
+</div>
+
+
+            <form id="formTeste">
+
+                <!-- ETAPA 1: DADOS DO TESTE -->
+
+                <div class="etapa-formulario ativa" data-etapa="1">
+
+                    <h3>1. Dados do Teste</h3>
+
+                    <p class="descricao-etapa">
+                        Informe os dados do processo
+                        em que a amostra será testada.
+                    </p>
+
+                    <div class="campo-teste">
+
+                        <label for="dataTeste">
+                            Data do teste
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dataTeste"
+                            name="dataTeste"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="campo-teste">
+
+                        <label for="tipoProduto">
+                            Tipo de produto testado
+                        </label>
+
+                        <select
+                            id="tipoProduto"
+                            name="tipoProduto"
+                            required
+                        >
+                            <option value="">
+                                Selecione uma opção
+                            </option>
+
+                            <option value="Pão de Hambúrguer">
+                                Pão Francês / Pestana
+                            </option>
+
+                            <option value="Outro">
+                                Outro
+                            </option>
+                        
+                        </select>
+
+                    </div>
+
+                    <div class="campo-teste" id="campoOutroProduto"
+                        hidden>
+                        
+                        <label for="outroProduto">
+                            Especifique o produto
+                        </label>
+
+                        <input
+                            type="text"
+                            id="outroProduto"
+                            name="outroProduto"
+                            placeholder="Informe o produto testado"
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- ETAPA 2: PARÂMETROS DA RECEITA -->
+
+                <div class="etapa-formulario" data-etapa="2">
+
+                    <h3>2. Parâmentros da Receita</h3>
+
+                    <p class="descricao-etapa">
+                        Compare os parâmetros da receita padrão
+                        com a receita utilizando a amostra.
+                    </p>
+
+                    
+<!-- COMPARAÇÃO DAS RECEITAS -->
+
+<div class="tabela-receita-container">
+
+    <table class="tabela-receita">
+
+        <thead>
+            <tr>
+                <th>Parâmetro</th>
+                <th>Receita Padrão</th>
+                <th>Healthy Bread</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <!-- QUANTIDADE DE FARINHA -->
+
+            <tr>
+                <td>Quantidade de farinha (kg)</td>
+
+                <td data-label="Receita Padrão">
+                    <input
+                        type="number"
+                        name="farinhaPadrao"
+                        min="0"
+                        step="any"
+                        placeholder="kg">
+                </td>
+
+                <td data-label="Healthy Bread">
+                    <input
+                        type="number"
+                        name="farinhaTeste"
+                        min="0"
+                        step="any"
+                        placeholder="kg">
+                </td>
+            </tr>
+
+            <!-- DOSAGEM DO ADITIVO -->
+
+            <tr>
+                <td>Dosagem do aditivo (g)</td>
+
+                <td data-label="Receita Padrão">
+                    <input
+                        type="number"
+                        name="aditivoPadrao"
+                        min="0"
+                        step="any"
+                        placeholder="g">
+                </td>
+
+                <td data-label="Healthy Bread">
+                    <input
+                        type="number"
+                        name="aditivoTeste"
+                        min="0"
+                        step="any"
+                        placeholder="g">
+                </td>
+            </tr>
+
+            <!-- PERCENTUAL DO ADITIVO -->
+
+            <tr>
+                <td>Aditivo sobre farinha (%)</td>
+
+                <td data-label="Receita Padrão">
+                    <input
+                        type="number"
+                        name="percentualPadrao"
+                        min="0"
+                        step="any"
+                        placeholder="%">
+                </td>
+
+                <td data-label="Healthy Bread">
+                    <input
+                        type="number"
+                        name="percentualTeste"
+                        min="0"
+                        step="any"
+                        placeholder="%">
+                </td>
+            </tr>
+
+            <!-- TEMPO DE BATIDO -->
+
+            <tr>
+                <td>Tempo de batido/cilindro (min)</td>
+
+                <td data-label="Receita Padrão">
+                    <input
+                        type="number"
+                        name="tempoPadrao"
+                        min="0"
+                        step="any"
+                        placeholder="min">
+                </td>
+
+                <td data-label="Healthy Bread">
+                    <input
+                        type="number"
+                        name="tempoTeste"
+                        min="0"
+                        step="any"
+                        placeholder="min">
+                </td>
+            </tr>
+
+            <!-- TEMPERATURA DA MASSA -->
+
+            <tr>
+                <td>Temperatura da massa na saída (°C)</td>
+
+                <td data-label="Receita Padrão">
+                    <input
+                        type="number"
+                        name="temperaturaPadrao"
+                        step="any"
+                        placeholder="°C">
+                </td>
+
+                <td data-label="Healthy Bread">
+                    <input
+                        type="number"
+                        name="temperaturaTeste"
+                        step="any"
+                        placeholder="°C">
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+
+                </div>
+
+                <!-- ETAPA 3: AVALIAÇÃO EM PROCESSO -->
+
+                <div class="etapa-formulario" data-etapa="3">
+
+                    <h3>3. Avaliação em Processos</h3>
+
+                    <p class="descricao-etapa">
+                        Avalie as características da massa
+                        durante a produção.
+
+                        Utilize notas de 1 a 5, sendo:
+                        1 = Muito Ruim, 3 = Regular e 5 = Excelente.
+                    </p>
+
+                    <!-- CAMPOS DE AVALIAÇÃO -->
+
+                    <div class="lista-avaliacoes" id="avaliacoesProcesso">
+                        <!-- Os cartões serão criados pelo JavaScript -->
+                    </div>   
+
+                </div>
+
+                <!-- ETAPA 4: PRODUTO ACABADO -->
+
+                <div class="etapa-formulario" data-etapa="4">
+
+                    <h3>4. Avaliação do Produto Acabado</h3>
+
+                    <p class="descricao-etapa">
+                        Avalie as características do pão
+                        após o forneamento.
+
+                        Utilize notas de 1 a 5, sendo:
+                        1 = Muito Ruim, 3 = Regular e 5 = Excelente.
+                    </p>
+
+                    <!-- CARTÕES GERADOS PELO JAVASCRIPT -->
+
+                <div class="lista-avaliacoes" id="avaliacoesProduto"> 
+                </div>
+
+            </div>
+
+             
+<!-- ETAPA 5: SHELF-LIFE E PARECER -->
+
+<div class="etapa-formulario" data-etapa="5">
+
+    <h3>5. Shelf-life e Parecer Técnico</h3>
+
+    <p class="descricao-etapa">
+        Avalie o surgimento de mofo em unidades
+        embaladas, mantidas fora da estufa,
+        conforme o procedimento do teste.
+    </p>
+
+    <!-- CONTROLE DE SHELF-LIFE -->
+
+    <div class="secao-shelf-life">
+
+        <h4>Controle de Shelf-life</h4>
+
+        <p class="dica-avaliacao">
+            Registre a condição observada em cada
+            período de acompanhamento.
+        </p>
+
+        <div class="lista-shelf-life">
+
+            <!-- DIA 05 -->
+
+            <fieldset class="card-shelf-life">
+
+                <legend>Dia 05</legend>
+
+                <label>
+                    <input type="radio"
+                           name="shelfDia05"
+                           value="Sem Mofo">
+                    Sem mofo
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="shelfDia05"
+                           value="Início de Focos">
+                    Início de focos
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="shelfDia05"
+                           value="Mofado">
+                    Mofado
+                </label>
+
+            </fieldset>
+
+            <!-- DIA 10 -->
+
+            <fieldset class="card-shelf-life">
+
+                <legend>Dia 10</legend>
+
+                <label>
+                    <input type="radio"
+                           name="shelfDia10"
+                           value="Sem Mofo">
+                    Sem mofo
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="shelfDia10"
+                           value="Início de Focos">
+                    Início de focos
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="shelfDia10"
+                           value="Mofado">
+                    Mofado
+                </label>
+
+            </fieldset>
+
+            <!-- DIA 15 -->
+
+            <fieldset class="card-shelf-life">
+
+                <legend>Dia 15</legend>
+
+                <label>
+                    <input type="radio"
+                           name="shelfDia15"
+                           value="Sem Mofo">
+                    Sem mofo
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="shelfDia15"
+                           value="Início de Focos">
+                    Início de focos
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="shelfDia15"
+                           value="Mofado">
+                    Mofado
+                </label>
+
+            </fieldset>
+
+            <!-- DIA 20 -->
+
+            <fieldset class="card-shelf-life">
+
+                <legend>Dia 20</legend>
+
+                <label>
+                    <input type="radio"
+                           name="shelfDia20"
+                           value="Sem Mofo">
+                    Sem mofo
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="shelfDia20"
+                           value="Início de Focos">
+                    Início de focos
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="shelfDia20"
+                           value="Mofado">
+                    Mofado
+                </label>
+
+            </fieldset>
+
+        </div>
+
+    </div>
+
+    <!-- PARECER TÉCNICO -->
+
+    <div class="secao-parecer">
+
+        <h4>Parecer do Responsável Técnico</h4>
+
+        <fieldset class="opcoes-parecer">
+
+            <legend>Resultado do teste</legend>
+
+            <label>
+                <input type="radio"
+                       name="parecerTecnico"
+                       value="Aprovado"
+                       required>
+
+                <span>
+                    <strong>Aprovado</strong>
+                    Superou o concorrente atual
+                    ou gerou economia.
+                </span>
+            </label>
+
+            <label>
+                <input type="radio"
+                       name="parecerTecnico"
+                       value="Aprovado Parcialmente">
+
+                <span>
+                    <strong>Aprovado parcialmente</strong>
+                    Necessita de ajuste de dosagem.
+                </span>
+            </label>
+
+            <label>
+                <input type="radio"
+                       name="parecerTecnico"
+                       value="Reprovado">
+
+                <span>
+                    <strong>Reprovado</strong>
+                    Não atingiu a expectativa
+                    da linha de produção.
+                </span>
+            </label>
+
+        </fieldset>
+
+        <div class="campo-teste">
+
+            <label for="comentariosGerais">
+                Comentários gerais / Ajustes necessários
+            </label>
+
+            <textarea
+                id="comentariosGerais"
+                name="comentariosGerais"
+                rows="5"
+                placeholder="Descreva as conclusões e os ajustes necessários..."></textarea>
+
+        </div>
+
+        <div class="campo-teste">
+
+            <label for="responsavelTecnico">
+                Nome do responsável técnico / padeiro
+            </label>
+
+            <input
+                type="text"
+                id="responsavelTecnico"
+                name="responsavelTecnico"
+                placeholder="Nome do responsável pelo teste"
+                required>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+                <!-- BOTÕES DE NAVEGAÇÃO -->
+
+                <div class="navegacao-formulario">
+
+                    <button
+                        type="button"
+                        id="btnVoltarEtapa"
+                        disabled
+                    >
+                        Voltar
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btnAvancarEtapa"
+                    >
+                        Avançar
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="btnFinalizarTeste"
+                        hidden
+                    >   
+                        Finalizar Teste
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+        <!-- RODAPÉ -->
+
+        <footer class="cliente-rodape">
+            Healthy Bread © 2026
+        </footer>
+
+    </main>
+
+    <script src="cliente.js"></script>
+
+    
+<!-- ======================================
+     SOLICITAÇÃO DE EDIÇÃO DO CLIENTE
+====================================== -->
+
+<div id="modalSolicitarEdicao" class="modal-solicitar-edicao" hidden>
+
+    <div class="solicitacao-edicao-conteudo"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="tituloSolicitarEdicao">
+
+        <div class="solicitacao-edicao-cabecalho">
+
+            <h2 id="tituloSolicitarEdicao">
+                Solicitar edição do formulário
+            </h2>
+
+            <button
+                type="button"
+                id="btnFecharSolicitacao"
+                aria-label="Fechar solicitação">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="solicitacao-edicao-corpo">
+
+            <p>
+                Precisa corrigir alguma informação
+                enviada no formulário?
+            </p>
+
+            <p>
+                Descreva abaixo o motivo da solicitação.
+                Nossa equipe comercial analisará o pedido.
+            </p>
+
+            <label for="motivoSolicitacaoEdicao">
+                Motivo da solicitação
+            </label>
+
+            <textarea
+                id="motivoSolicitacaoEdicao"
+                rows="5"
+                maxlength="1000"
+                placeholder="Ex.: Preciso corrigir a avaliação da amostra..."
+                required></textarea>
+
+            <p class="solicitacao-edicao-aviso">
+                O envio desta solicitação não libera
+                automaticamente a edição do formulário.
+            </p>
+
+        </div>
+
+        <div class="solicitacao-edicao-rodape">
+
+            <button
+                type="button"
+                id="btnCancelarSolicitacao">
+                Cancelar
+            </button>
+
+            <button
+                type="button"
+                id="btnEnviarSolicitacao">
+                Enviar solicitação
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* ==========================================
+   HEALTHY BREAD - CURSOR HIBRIDO
+   Seta familiar + detalhe discreto da folha
+   Ponto de clique: ponta superior esquerda (2, 2)
+   Substitua integralmente o cursor.css antigo.
+========================================== */
+
+/* Navegacao comum: seta com pequena folha. */
+html, body, body * {
+    cursor: url("./cursor-hibrido-normal.cur"),
+            url("./cursor-hibrido-normal.png") 2 2,
+            auto !important;
+}
+
+/* Ao entrar em botoes/links: mesma seta, leve brilho. */
+button:not(:disabled),
+button:not(:disabled) *,
+a[href],
+a[href] *,
+[role="button"]:not([aria-disabled="true"]),
+[role="button"]:not([aria-disabled="true"]) *,
+[role="menuitem"]:not([aria-disabled="true"]),
+[role="menuitem"]:not([aria-disabled="true"]) *,
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="reset"]:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+select:not(:disabled),
+summary,
+summary *,
+label[for],
+label[for] * {
+    cursor: url("./cursor-hibrido-glow.cur"),
+            url("./cursor-hibrido-glow.png") 2 2,
+            pointer !important;
+}
+
+/* Nao alterar o indicador de texto para digitacao. */
+input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+textarea,
+[contenteditable="true"],
+[contenteditable="true"] * {
+    cursor: text !important;
+}
+
+button:disabled,
+button:disabled *,
+[aria-disabled="true"],
+[aria-disabled="true"] * {
+    cursor: not-allowed !important;
+}

@@ -1,0 +1,1371 @@
+/* ==========================================
+   HEALTHY BREAD - IDENTIDADE VISUAL DO CLIENTE
+   AZUL #003D68 | CINZA #B1A7A2
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 32px 20px;
+    background-color: #F3F6F8;
+    color: #344B5D;
+    font-family: Arial, Calibri, sans-serif;
+}
+
+/* ESTRUTURA DA PÁGINA */
+
+.pagina-cliente {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    border-radius: 16px;
+    box-shadow: 0 12px 42px rgba(0, 61, 104, 0.07);
+}
+
+
+/* CABEÇALHO INSTITUCIONAL */
+
+.cliente-cabecalho {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 24px;
+    min-height: 150px;
+    padding: 26px 35px;
+
+    /* Azul institucional com iluminação suave */
+    background:
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(255, 255, 255, 0.12),
+            transparent 42%
+        ),
+        linear-gradient(
+            125deg,
+            #003454 0%,
+            #003D68 48%,
+            #0A5078 100%
+        );
+
+    color: #FFFFFF;
+
+    border-radius: 16px 16px 0 0;
+
+    /* Detalhe discreto na cor secundária */
+    border-bottom: 2px solid rgba(177, 167, 162, 0.55);
+
+    /* Profundidade sem exagero */
+    box-shadow:
+        inset 0 -10px 24px rgba(0, 20, 40, 0.07);
+}
+
+/* NOME DA EMPRESA */
+
+.cliente-cabecalho h1 {
+    margin: 0;
+
+    color: #FFFFFF;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+/* SUBTÍTULO INSTITUCIONAL */
+
+.cliente-cabecalho p {
+    margin: 0;
+
+    color: #E3ECF2;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+
+/* PREPARADO PARA O SÍMBOLO OFICIAL DA MARCA */
+
+.cliente-cabecalho > img {
+    display: block;
+
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+
+    height: 92px;
+    max-height: 92px;
+
+    flex: 0 0 76px;
+    object-fit: contain;
+
+    filter: 
+        drop-shadow(0 0 8px rgba(255,255,255,0.20))
+        drop-shadow(0 0 18px rgba(255, 255, 255, 0.10));
+}
+
+/* APRESENTAÇÃO */
+
+.cliente-apresentacao {
+    background-color: #FFFFFF;
+    padding: 32px 35px;
+}
+
+.cliente-apresentacao h2 {
+    margin-bottom: 10px;
+    color: #003D68;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.cliente-apresentacao p {
+    color: #72818C;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* IDENTIFICAÇÃO DO CLIENTE */
+
+.cliente-identificacao {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 12px;
+    padding: 26px 35px;
+    background-color: #F4F7F9;
+    border: 1px solid #E3EAF0;
+}
+
+.cliente-identificacao h3 {
+    grid-column: 1 / -1;
+    margin: 0 0 6px;
+    color: #003D68;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.informacao {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    margin: 0;
+}
+
+.informacao span {
+    color: #72818C;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.informacao strong {
+    color: #003D68;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* ÁREA DO FORMULÁRIO TÉCNICO */
+
+.cliente-formulario {
+    padding: 32px 35px;
+    background-color: #FFFFFF;
+    border: 1px solid #E3EAF0;
+    border-top: none;
+}
+
+.cliente-formulario h3 {
+    margin-bottom: 14px;
+    color: #003D68;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.cliente-formulario p {
+    color: #72818C;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* RODAPÉ */
+
+.cliente-rodape {
+    padding: 22px;
+    background-color: #FFFFFF;
+    border-radius: 0 0 16px 16px;
+    color: #8997A0;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* RESPONSIVIDADE DA ESTRUTURA */
+
+@media (max-width: 600px) {
+
+/* PÁGINA AJUSTADA À TELA */
+
+    body { padding: 12px 10px; }
+
+    .pagina-cliente {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    /* CABEÇALHO COMPACTO */
+
+    .cliente-cabecalho{
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+
+        align-items: center;
+        gap: 14px;
+
+        min-height: 0;
+        padding: 22px 18px;
+    }
+
+    /* LOGO MENOR NO CELULAR */
+
+    .cliente-cabecalho > img {
+        width: 64px;
+        min-width: 64px;
+        max-width: 64px;
+
+        height: 80px;
+        max-height: 80px;
+        flex: none;
+    }
+
+    /* TEXTO NÃO ULTRAPASSA A LARGURA */
+
+    .cliente-cabecalho-texto {
+        min-width: 0;
+    }
+
+    .cliente-cabecalho h1 {
+        font-size: 20px;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .cliente-cabecalho p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    /* SEÇÕES COM A MESMA LARGURA INTERNA */
+
+    .cliente-apresentacao,
+    .cliente-identificacao,
+    .cliente-conexao,
+    .cliente-formulario {
+        min-width: 0;
+        padding: 24px 20px;
+    }
+
+    .cliente-apresentacao h2 {
+        font-size: 22px;
+    }
+
+    .cliente-formulario h3 {
+        font-size: 18px;
+    }
+
+    /* IDENTIFICAÇÃO EM UMA COLUNA */
+
+    .cliente-identificacao {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .cliente-identificacao h3 {
+        margin-bottom: 3px;
+    }
+}
+
+/* CONEXÃO LOCAL DE TESTES */
+
+.cliente-conexao {
+    padding: 24px 35px;
+    background-color: #FFFFFF;
+    border: 1px solid #E3EAF0;
+    border-top: none;
+}
+
+.cliente-conexao p {
+    margin-bottom: 15px;
+    color: #72818C;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* BOTÃO SELECIONAR PASTA (ID CORRETO, SEM DUPLICAÇÃO) */
+
+.cliente-conexao #btnCarregarCliente {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 8px 0 14px;
+    padding: 11px 20px;
+    border: 1px solid #003D68;
+    border-radius: 9px;
+    background-color: #003D68;
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cliente-conexao #btnCarregarCliente:hover {
+    background-color: #15557E;
+    border-color: #15557E;
+}
+
+.cliente-conexao #btnCarregarCliente:focus-visible {
+    outline: 3px solid #B1A7A2;
+    outline-offset: 3px;
+}
+
+.cliente-conexao #mensagemCliente {
+    display: block;
+    margin-top: 5px;
+    color: #72818C;
+    font-size: 13px;
+}
+
+/* ==================================
+    FORMULÁRIO TÉCNICO POR ETAPAS
+================================== */
+
+/* INDICADOR DE PROGRESSO */
+
+.progresso-container { margin-bottom: 32px; }
+
+.progresso-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: #003D68;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.barra-progresso {
+    width: 100%;
+    height: 8px;
+    background-color: #E6EDF2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progresso-preenchido {
+    width: 20%;
+    height: 100%;
+    background-color: #003D68;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* ETAPAS DO FORMULÁRIO */
+
+.etapa-formulario {
+    display: none;
+}
+
+.etapa-formulario.ativa {
+    display: block;
+}
+
+.descricao-etapa {
+    margin-bottom: 28px;
+    color: #72818C;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* CAMPOS DO FORMULÁRIO */
+
+.campo-teste {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 24px;
+}
+
+.campo-teste label {
+    color: #344B5D;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo-teste input:not([type="radio"]):not([type="checkbox"]),
+.campo-teste select,
+.campo-teste textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #CCD9E2;
+    border-radius: 9px;
+    background-color: #FFFFFF;
+    color: #344B5D;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo-teste input:not([type="radio"]):not([type="checkbox"]):focus,
+.campo-teste select:focus,
+.campo-teste textarea:focus {
+    border-color: #003D68;
+    box-shadow: 0 0 0 3px rgba(0, 61, 104, 0.10);
+}
+
+.campo-teste :is(input, textarea)::placeholder {
+    color: #9CA9B3;
+    opacity: 1;
+}
+
+/* OCULTAR CAMPOS CONDICIONAIS */
+
+.campo-teste[hidden] {
+    display: none;
+}
+
+/* BOTÕES DE NAVEGAÇÃO */
+
+.navegacao-formulario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #E5EBEF;
+}
+
+.navegacao-formulario button {
+    min-height: 44px;
+    padding: 11px 22px;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#btnVoltarEtapa {
+    background-color: #FFFFFF;
+    color: #003D68;
+    border: 1px solid #B9CBD8;
+}
+
+#btnVoltarEtapa:hover:not(:disabled) {
+    background-color: #DFEDF7;
+}
+
+#btnAvancarEtapa,
+#btnFinalizarTeste {
+    background-color: #003D68;
+    color: #FFFFFF;
+    border: 1px solid #003D68;
+}
+
+#btnAvancarEtapa:hover:not(:disabled),
+#btnFinalizarTeste:hover:not(:disabled) {
+    background-color: #15557E;
+    border-color: #15557E;
+}
+
+.navegacao-formulario button[hidden] { display: none; }
+.navegacao-formulario button:disabled { opacity: 0.5; cursor: not-allowed; }
+.navegacao-formulario button:focus-visible {
+    outline: 3px solid #B1A7A2;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .navegacao-formulario button {
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+}
+
+/* ==================================
+   TABELA DE PARÂMETROS DA RECEITA
+================================== */
+
+.tabela-receita-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+.tabela-receita {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* CABEÇALHO */
+
+.tabela-receita th {
+    background-color: #F4F7F9;
+    color: #003D68;
+
+    padding: 16px 12px;
+    text-align: left;
+
+    font-size: 13px;
+    border-bottom: 2px solid #CCD9E2;
+}
+
+/* CÉLULAS */
+
+.tabela-receita td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #DCE5EA;
+
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+/* LARGURA DAS COLUNAS */
+
+.tabela-receita th:first-child {
+    width: 40%;
+}
+
+.tabela-receita th:nth-child(2),
+.tabela-receita th:nth-child(3) {
+    width: 30%;
+}
+
+/* CAMPOS NUMÉRICOS */
+
+.tabela-receita input {
+    width: 100%;
+    padding: 11px;
+
+    border: 1px solid #CCD9E2;
+    border-radius: 7px;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #344B5D;
+}
+
+.tabela-receita input:focus {
+    outline: none;
+    border-color: #003D68;
+    box-shadow: 0 0 0 3px rgba(0, 61, 104, 0.10);
+}
+
+/* DESTAQUE AO PASSAR O MOUSE */
+
+.tabela-receita tbody tr:hover {
+    background-color: #F5F9FC;
+}
+
+
+/* MELHORIAS DA TABELA DE RECEITAS */
+
+.tabela-receita {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.tabela-receita th {
+    padding: 20px 18px;
+    line-height: 1.5;
+}
+
+.tabela-receita td {
+    padding: 20px 18px;
+    line-height: 1.6;
+}
+
+.tabela-receita td:first-child {
+    font-weight: 600;
+    padding-right: 28px;
+}
+
+.tabela-receita input {
+    min-height: 46px;
+    padding: 12px 14px;
+}
+
+.tabela-receita tbody tr {
+    background-color: #F7F9FA;
+}
+
+
+/* TABELA RESPONSIVA PARA CELULARES */
+
+@media (max-width: 650px) {
+
+    .tabela-receita-container {
+        overflow-x: visible;
+    }
+
+    .tabela-receita {
+        min-width: 0;
+        width: 100%;
+        display: block;
+    }
+
+    .tabela-receita thead {
+        display: none;
+    }
+
+    .tabela-receita tbody {
+        display: block;
+    }
+
+    .tabela-receita tbody tr {
+        display: block;
+
+        background-color: #F7F9FA;
+        border: 1px solid #DCE5EA;
+        border-radius: 12px;
+
+        padding: 18px;
+        margin-bottom: 18px;
+    }
+
+    .tabela-receita td {
+        display: block;
+        width: 100%;
+        padding: 8px 0;
+        border: none;
+    }
+
+    .tabela-receita td:first-child {
+        font-size: 15px;
+        font-weight: 700;
+        color: #003D68;
+
+        padding: 0 0 18px;
+        margin-bottom: 12px;
+
+        border-bottom: 1px solid #DCE5EA;
+    }
+
+    .tabela-receita td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+
+        font-size: 12px;
+        font-weight: 600;
+        color: #72818C;
+
+        margin-bottom: 8px;
+    }
+
+    .tabela-receita input {
+        width: 100%;
+        min-height: 48px;
+    }
+}
+
+
+/* ==================================
+   ETAPA 3 - AVALIAÇÃO EM PROCESSO
+================================== */
+
+.lista-avaliacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* CARTÕES DE AVALIAÇÃO */
+
+.card-avaliacao {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE5EA;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.card-avaliacao h4 {
+    font-size: 17px;
+    color: #003D68;
+    margin-bottom: 10px;
+}
+
+.dica-avaliacao {
+    font-size: 13px;
+    color: #72818C;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* GRUPOS DE NOTAS */
+
+.grupo-nota {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.grupo-nota label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #344B5D;
+}
+
+.grupo-nota select {
+    width: 100%;
+    padding: 14px;
+    min-height: 48px;
+
+    border: 1px solid #CCD9E2;
+    border-radius: 8px;
+
+    background-color: white;
+    color: #344B5D;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.grupo-nota select:focus {
+    outline: none;
+    border-color: #003D68;
+    box-shadow: 0 0 0 3px rgba(0, 61, 104, 0.10);
+}
+
+/* OBSERVAÇÕES TÉCNICAS */
+
+.card-avaliacao .campo-teste {
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.card-avaliacao textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* ADAPTAÇÃO PARA CELULAR */
+
+@media (max-width: 650px) {
+    .lista-avaliacoes {
+        gap: 18px;
+    }
+
+    .card-avaliacao {
+        padding: 20px 16px;
+    }
+
+    .card-avaliacao h4 {
+        font-size: 16px;
+    }
+
+    .grupo-nota select {
+        font-size: 16px;
+    }
+}
+
+
+/* ==================================
+   AVALIAÇÃO COM BOTÕES DE 1 A 5
+================================== */
+
+.opcoes-nota {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+/* CADA OPÇÃO DE NOTA */
+
+.opcao-nota {
+    position: relative;
+    display: block;
+    min-width: 0;
+    cursor: pointer;
+}
+
+/* ESCONDER O RADIO VISUALMENTE */
+
+.opcao-nota input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+/* APARÊNCIA DOS NÚMEROS */
+
+.opcao-nota span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 48px;
+    width: 100%;
+
+    background-color: white;
+    color: #003D68;
+
+    border: 1px solid #B9CBD8;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.opcao-nota:hover span {
+    background-color: #DFEDF7;
+}
+
+/* NOTA SELECIONADA */
+
+.opcao-nota input:checked + span {
+    background-color: #003D68;
+    color: white;
+    border-color: #003D68;
+}
+
+/* NAVEGAÇÃO POR TECLADO */
+
+.opcao-nota input:focus-visible + span {
+    outline: 3px solid #B1A7A2;
+    outline-offset: 3px;
+}
+
+/* ADAPTAÇÃO PARA CELULAR */
+
+@media (max-width: 650px) {
+
+    .opcoes-nota {
+        gap: 6px;
+    }
+
+    .opcao-nota span {
+        min-height: 46px;
+        font-size: 14px;
+        border-radius: 7px;
+    }
+
+    .grupo-nota {
+        margin-bottom: 25px;
+    }
+}
+
+
+/* ==================================
+   ETAPA 5 - SHELF-LIFE E PARECER
+================================== */
+
+/* SEÇÕES */
+
+.secao-shelf-life,
+.secao-parecer {
+    margin-top: 30px;
+}
+
+.secao-shelf-life h4,
+.secao-parecer h4 {
+    font-size: 18px;
+    color: #003D68;
+    margin-bottom: 12px;
+}
+
+/* CONTROLE DE SHELF-LIFE */
+
+.lista-shelf-life {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.card-shelf-life {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    min-width: 0;
+    padding: 22px;
+
+    background-color: #F7F9FA;
+    border: 1px solid #DCE5EA;
+    border-radius: 12px;
+}
+
+.card-shelf-life legend {
+    padding: 0 8px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #003D68;
+}
+
+.card-shelf-life label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.card-shelf-life input {
+    accent-color: #003D68;
+    width: 17px;
+    height: 17px;
+}
+
+/* PARECER FINAL */
+
+.secao-parecer {
+    border-top: 1px solid #DCE5EA;
+    padding-top: 30px;
+}
+
+.opcoes-parecer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    border: none;
+    margin: 20px 0 30px;
+}
+
+.opcoes-parecer legend {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.opcoes-parecer label {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    padding: 18px;
+    background-color: #F7F9FA;
+
+    border: 1px solid #DCE5EA;
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+.opcoes-parecer label:has(input:checked) {
+    background-color: #DFEDF7;
+    border-color: #003D68;
+}
+
+.opcoes-parecer input {
+    accent-color: #003D68;
+    margin-top: 4px;
+}
+
+.opcoes-parecer span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    font-size: 13px;
+    line-height: 1.6;
+    color: #72818C;
+}
+
+.opcoes-parecer strong {
+    font-size: 14px;
+    color: #344B5D;
+}
+
+/* CELULARES */
+
+@media (max-width: 650px) {
+
+    .lista-shelf-life {
+        grid-template-columns: 1fr;
+    }
+
+    .card-shelf-life {
+        padding: 20px;
+    }
+
+    .opcoes-parecer label {
+        padding: 15px;
+    }
+}
+
+
+/* ==========================================
+   SOLICITAÇÃO DE EDIÇÃO DO FORMULÁRIO
+========================================== */
+
+/* FUNDO ESCURECIDO */
+
+.modal-solicitar-edicao {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background-color: rgba(0, 30, 52, 0.48);
+}
+
+.modal-solicitar-edicao[hidden] {
+    display: none;
+}
+
+/* JANELA PRINCIPAL */
+
+.solicitacao-edicao-conteudo {
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.20);
+}
+
+/* CABEÇALHO */
+
+.solicitacao-edicao-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 24px 28px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+}
+
+.solicitacao-edicao-cabecalho h2 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+#btnFecharSolicitacao {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+
+    background-color: transparent;
+    color: #FFFFFF;
+
+    font-size: 28px;
+    cursor: pointer;
+}
+
+#btnFecharSolicitacao:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* CONTEÚDO */
+
+.solicitacao-edicao-corpo {
+    padding: 28px;
+    overflow-y: auto;
+}
+
+.solicitacao-edicao-corpo p {
+    margin: 0 0 16px;
+    color: #526473;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.solicitacao-edicao-corpo label {
+    display: block;
+    margin: 22px 0 9px;
+
+    color: #003D68;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* CAMPO DO MOTIVO */
+
+#motivoSolicitacaoEdicao {
+    display: block;
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 130px;
+    padding: 14px;
+
+    border: 1px solid #CCD9E2;
+    border-radius: 10px;
+
+    background-color: #FFFFFF;
+    color: #344B5D;
+
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+
+    resize: vertical;
+}
+
+#motivoSolicitacaoEdicao:focus {
+    outline: 2px solid #B1A7A2;
+    outline-offset: 2px;
+    border-color: #003D68;
+}
+
+#motivoSolicitacaoEdicao::placeholder {
+    color: #9CA9B3;
+}
+
+/* AVISO */
+
+.solicitacao-edicao-corpo .solicitacao-edicao-aviso {
+    margin: 16px 0 0;
+    padding: 13px 15px;
+
+    border-left: 3px solid #003D68;
+    border-radius: 6px;
+
+    background-color: #F0F6FA;
+    color: #526473;
+
+    font-size: 13px;
+}
+
+/* RODAPÉ */
+
+.solicitacao-edicao-rodape {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    padding: 18px 28px;
+
+    border-top: 1px solid #DCE5EA;
+    background-color: #FFFFFF;
+}
+
+/* BOTÃO CANCELAR */
+
+#btnCancelarSolicitacao {
+    padding: 12px 20px;
+
+    border: 1px solid #CCD9E2;
+    border-radius: 8px;
+
+    background-color: #FFFFFF;
+    color: #003D68;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+#btnCancelarSolicitacao:hover {
+    background-color: #F0F6FA;
+}
+
+/* BOTÃO ENVIAR */
+
+#btnEnviarSolicitacao {
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #003D68;
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+#btnEnviarSolicitacao:hover {
+    background-color: #003D68;
+}
+
+#btnEnviarSolicitacao:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   ADAPTAÇÃO PARA CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .modal-solicitar-edicao {
+        padding: 12px;
+    }
+
+    .solicitacao-edicao-conteudo {
+        max-height: 95dvh;
+        border-radius: 12px;
+    }
+
+    .solicitacao-edicao-cabecalho {
+        padding: 20px 18px;
+    }
+
+    .solicitacao-edicao-cabecalho h2 {
+        font-size: 18px;
+    }
+
+    .solicitacao-edicao-corpo {
+        padding: 20px 18px;
+    }
+
+    .solicitacao-edicao-rodape {
+        flex-direction: column-reverse;
+        padding: 16px 18px;
+    }
+
+    #btnCancelarSolicitacao,
+    #btnEnviarSolicitacao {
+        width: 100%;
+        min-height: 46px;
+    }
+}
+
+
+/* ===========================================
+   NAVEGAÇÃO POR AMOSTRA — HEALTHY BREAD
+=========================================== */
+.hb-painel-amostras { padding: 20px; margin-bottom: 24px; border-radius: 14px;
+    border: 1px solid #DCE5EA; background: #F5F8FB; min-width: 0; }
+.hb-painel-amostras[hidden] { display: none !important; }
+.hb-amostras-cabecalho { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+.hb-amostras-legenda { color: #526473; font-size: 10px; letter-spacing: .9px; font-weight: 700; }
+.hb-amostras-cabecalho h3 { color: #003D68; font-size: 18px; line-height: 1.4; margin: 4px 0 0; overflow-wrap: anywhere; }
+.hb-contagem-amostras { background: #DFEDF7; color: #003D68; border-radius: 100px;
+    padding: 7px 11px; font-size: 12px; font-weight: 700; }
+.hb-lista-amostras { display: flex; flex-wrap: wrap; gap: 9px; margin: 15px 0 12px; }
+.hb-aba-amostra { max-width: 100%; padding: 10px 13px; background: #FFF; border: 1px solid #B9CBD8;
+    border-radius: 9px; color: #003D68; font: 600 12px Arial,sans-serif; cursor: pointer; text-align: left;
+    overflow-wrap: anywhere; }
+.hb-aba-amostra.ativo { color: #FFF; background: #003D68; border-color: #003D68; }
+.hb-aba-amostra:hover:not(.ativo) { background: #DFEDF7; }
+.hb-aba-amostra:focus-visible { outline: 3px solid #B1A7A2; outline-offset: 2px; }
+.hb-ajuda-progresso { color: #526473; font-size: 12px; line-height: 1.6; }
+@media(max-width:600px) {
+    .hb-painel-amostras { padding: 15px; }
+    .hb-lista-amostras { flex-direction: column; }
+    .hb-aba-amostra { width: 100%; }
+}
+
+/* ===========================================
+   IDENTIFICAÇÃO DO MODELO POR SEGMENTO
+=========================================== */
+.hb-modelo-visivel {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 16px;
+    padding: 9px 13px;
+    background: #EFF6FB;
+    color: #003D68;
+    border: 1px solid #B9CBD8;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.hb-modelo-visivel[hidden] { display: none !important; }
+
+
+/* ==========================================
+   INDICADOR DE SALVAMENTO - HEALTHY BREAD
+========================================== */
+
+.hb-status-rascunho {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 16px auto;
+    padding: 9px 13px;
+
+    background: #F1F6FA;
+    border: 1px solid #DCE5EA;
+    border-radius: 9px;
+
+    color: #526473;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.hb-status-rascunho[hidden] {
+    display: none;
+}
+
+.hb-status-ponto {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    background: #003D68;
+    border-radius: 50%;
+}
+
+/* SALVANDO */
+
+.hb-status-rascunho[data-estado="salvando"]
+.hb-status-ponto {
+    background: #B1A7A2;
+}
+
+/* ERRO */
+
+.hb-status-rascunho[data-estado="erro"] {
+    background: #FFF5F4;
+    border-color: #E9C4C1;
+    color: #A63E3E;
+}
+
+.hb-status-rascunho[data-estado="erro"]
+.hb-status-ponto {
+    background: #A63E3E;
+}
